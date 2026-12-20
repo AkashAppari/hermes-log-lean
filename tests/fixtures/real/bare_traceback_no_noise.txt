@@ -1,172 +1,172 @@
 Traceback (most recent call last):
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\nest_run.py", line 5, in <module>
+  File "C:\proj\longpkg\nest_run.py", line 5, in <module>
     nest_src.f0()
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 1, in f0
+  File "C:\proj\longpkg\tests\nest_src.py", line 1, in f0
     def f0(): return f1()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 2, in f1
+  File "C:\proj\longpkg\tests\nest_src.py", line 2, in f1
     def f1(): return f2()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 3, in f2
+  File "C:\proj\longpkg\tests\nest_src.py", line 3, in f2
     def f2(): return f3()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 4, in f3
+  File "C:\proj\longpkg\tests\nest_src.py", line 4, in f3
     def f3(): return f4()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 5, in f4
+  File "C:\proj\longpkg\tests\nest_src.py", line 5, in f4
     def f4(): return f5()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 6, in f5
+  File "C:\proj\longpkg\tests\nest_src.py", line 6, in f5
     def f5(): return f6()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 7, in f6
+  File "C:\proj\longpkg\tests\nest_src.py", line 7, in f6
     def f6(): return f7()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 8, in f7
+  File "C:\proj\longpkg\tests\nest_src.py", line 8, in f7
     def f7(): return f8()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 9, in f8
+  File "C:\proj\longpkg\tests\nest_src.py", line 9, in f8
     def f8(): return f9()
                      ^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 10, in f9
+  File "C:\proj\longpkg\tests\nest_src.py", line 10, in f9
     def f9(): return f10()
                      ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 11, in f10
+  File "C:\proj\longpkg\tests\nest_src.py", line 11, in f10
     def f10(): return f11()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 12, in f11
+  File "C:\proj\longpkg\tests\nest_src.py", line 12, in f11
     def f11(): return f12()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 13, in f12
+  File "C:\proj\longpkg\tests\nest_src.py", line 13, in f12
     def f12(): return f13()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 14, in f13
+  File "C:\proj\longpkg\tests\nest_src.py", line 14, in f13
     def f13(): return f14()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 15, in f14
+  File "C:\proj\longpkg\tests\nest_src.py", line 15, in f14
     def f14(): return f15()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 16, in f15
+  File "C:\proj\longpkg\tests\nest_src.py", line 16, in f15
     def f15(): return f16()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 17, in f16
+  File "C:\proj\longpkg\tests\nest_src.py", line 17, in f16
     def f16(): return f17()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 18, in f17
+  File "C:\proj\longpkg\tests\nest_src.py", line 18, in f17
     def f17(): return f18()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 19, in f18
+  File "C:\proj\longpkg\tests\nest_src.py", line 19, in f18
     def f18(): return f19()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 20, in f19
+  File "C:\proj\longpkg\tests\nest_src.py", line 20, in f19
     def f19(): return f20()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 21, in f20
+  File "C:\proj\longpkg\tests\nest_src.py", line 21, in f20
     def f20(): return f21()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 22, in f21
+  File "C:\proj\longpkg\tests\nest_src.py", line 22, in f21
     def f21(): return f22()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 23, in f22
+  File "C:\proj\longpkg\tests\nest_src.py", line 23, in f22
     def f22(): return f23()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 24, in f23
+  File "C:\proj\longpkg\tests\nest_src.py", line 24, in f23
     def f23(): return f24()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 25, in f24
+  File "C:\proj\longpkg\tests\nest_src.py", line 25, in f24
     def f24(): return f25()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 26, in f25
+  File "C:\proj\longpkg\tests\nest_src.py", line 26, in f25
     def f25(): return f26()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 27, in f26
+  File "C:\proj\longpkg\tests\nest_src.py", line 27, in f26
     def f26(): return f27()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 28, in f27
+  File "C:\proj\longpkg\tests\nest_src.py", line 28, in f27
     def f27(): return f28()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 29, in f28
+  File "C:\proj\longpkg\tests\nest_src.py", line 29, in f28
     def f28(): return f29()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 30, in f29
+  File "C:\proj\longpkg\tests\nest_src.py", line 30, in f29
     def f29(): return f30()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 31, in f30
+  File "C:\proj\longpkg\tests\nest_src.py", line 31, in f30
     def f30(): return f31()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 32, in f31
+  File "C:\proj\longpkg\tests\nest_src.py", line 32, in f31
     def f31(): return f32()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 33, in f32
+  File "C:\proj\longpkg\tests\nest_src.py", line 33, in f32
     def f32(): return f33()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 34, in f33
+  File "C:\proj\longpkg\tests\nest_src.py", line 34, in f33
     def f33(): return f34()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 35, in f34
+  File "C:\proj\longpkg\tests\nest_src.py", line 35, in f34
     def f34(): return f35()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 36, in f35
+  File "C:\proj\longpkg\tests\nest_src.py", line 36, in f35
     def f35(): return f36()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 37, in f36
+  File "C:\proj\longpkg\tests\nest_src.py", line 37, in f36
     def f36(): return f37()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 38, in f37
+  File "C:\proj\longpkg\tests\nest_src.py", line 38, in f37
     def f37(): return f38()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 39, in f38
+  File "C:\proj\longpkg\tests\nest_src.py", line 39, in f38
     def f38(): return f39()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 40, in f39
+  File "C:\proj\longpkg\tests\nest_src.py", line 40, in f39
     def f39(): return f40()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 41, in f40
+  File "C:\proj\longpkg\tests\nest_src.py", line 41, in f40
     def f40(): return f41()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 42, in f41
+  File "C:\proj\longpkg\tests\nest_src.py", line 42, in f41
     def f41(): return f42()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 43, in f42
+  File "C:\proj\longpkg\tests\nest_src.py", line 43, in f42
     def f42(): return f43()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 44, in f43
+  File "C:\proj\longpkg\tests\nest_src.py", line 44, in f43
     def f43(): return f44()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 45, in f44
+  File "C:\proj\longpkg\tests\nest_src.py", line 45, in f44
     def f44(): return f45()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 46, in f45
+  File "C:\proj\longpkg\tests\nest_src.py", line 46, in f45
     def f45(): return f46()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 47, in f46
+  File "C:\proj\longpkg\tests\nest_src.py", line 47, in f46
     def f46(): return f47()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 48, in f47
+  File "C:\proj\longpkg\tests\nest_src.py", line 48, in f47
     def f47(): return f48()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 49, in f48
+  File "C:\proj\longpkg\tests\nest_src.py", line 49, in f48
     def f48(): return f49()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 50, in f49
+  File "C:\proj\longpkg\tests\nest_src.py", line 50, in f49
     def f49(): return f50()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 51, in f50
+  File "C:\proj\longpkg\tests\nest_src.py", line 51, in f50
     def f50(): return f51()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 52, in f51
+  File "C:\proj\longpkg\tests\nest_src.py", line 52, in f51
     def f51(): return f52()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 53, in f52
+  File "C:\proj\longpkg\tests\nest_src.py", line 53, in f52
     def f52(): return f53()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 54, in f53
+  File "C:\proj\longpkg\tests\nest_src.py", line 54, in f53
     def f53(): return f54()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 55, in f54
+  File "C:\proj\longpkg\tests\nest_src.py", line 55, in f54
     def f54(): return f55()
                       ^^^^^
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\longpkg\tests\nest_src.py", line 56, in f55
+  File "C:\proj\longpkg\tests\nest_src.py", line 56, in f55
     def f55(): raise ValueError('deep boom at frame 55')
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: deep boom at frame 55

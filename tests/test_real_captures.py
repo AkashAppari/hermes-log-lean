@@ -127,9 +127,95 @@ def test_bare_with_noise():
     assert body[0] == "Traceback (most recent call last):"
     assert sum(line.startswith('  File "') for line in body) == 57
     out = lean.lean(NOISE + "\n".join(body + ["unrelated"]))
-    assert out.splitlines()[1:] == body[:20] + [MARKER] + body[-20:]
+    assert out is None  # File locations in the middle are diagnostics.
 
 
 def test_global_cut():
     body = ["___ failure ___", "ERROR"] + ["context"] * 45
     assert lean.lean(NOISE + "\n".join(body * 2)) is None
+
+
+def test_fixture_privacy():
+    for path in REAL.rglob("*"):
+        if path.is_file():
+            data = lean.strip_ansi(path.read_bytes().decode())
+            data = data.replace("dev@example.invalid", "")
+            assert not re.search(r"(?i)users[\\/]|/home/|@[\w.-]+\.\w+", data), path.name
+
+
+def test_middle_diff():
+    raw = read("pytest_v_diff")
+    block = blocks(raw)["test_diff"]
+    assert len(block) > 40
+    assert any(re.match(r"E +assert ", line) for line in block[30:-20])
+    assert lean.lean(raw) is None
+    for pattern in (r"E +assert ", r"E +- ", r"E +\+ "):
+        assert any(re.match(pattern, line) for line in block)
+
+
+def test_exception_details():
+    body = ["ValueError: mismatch"] + [f"    detail {i}" for i in range(10)]
+    assert lean.lean(NOISE + "\n".join(body)).splitlines()[1:] == body
+
+
+def test_scrub_before_write():
+    tmp_path = Path.cwd() / "scratch"
+    capture = import_module(f"{plugin.__name__}.scripts.capture_fixtures")
+    token = "a1" * 24
+    with patch.object(capture.getpass, "getuser", return_value="sampleuser"), \
+         patch.object(capture.socket, "gethostname", return_value="samplehost"):
+        raw = f"{tmp_path}/test.py::test_x sampleuser samplehost user@example.invalid token=abc {token}"
+        clean = capture.scrub(raw, tmp_path)
+    assert clean.endswith("/test.py::test_x dev host dev@example.invalid token=<redacted> <redacted>")
+    assert str(tmp_path) not in clean
+
+
+def test_unittest_diff():
+    raw = (REAL.parent / "unittest_diff.txt").read_text()
+    assert lean.lean(NOISE + raw).splitlines()[1:] == raw.splitlines()
+
+
+def test_standalone_diff():
+    body = ["ValueError: mismatch", "- left", "? ^", "+ right", "! note", "  more", "  more"]
+    for boundary in ("", "   ", "----", "====", "==== next ====", "___ next ___"):
+        raw = NOISE + "\n".join(body + [boundary, "+ unrelated"])
+        assert lean.lean(raw).splitlines()[1:1 + len(body)] == body
+        if boundary != "___ next ___":
+            assert "+ unrelated" not in lean.lean(raw)
+    assert lean.lean(NOISE + "AssertionError: mismatch\n" + "- left\n" * 90) is None
+
+
+def test_green_pytest_warnings():
+    raw = ("tests/t.py::test_w PASSED [ 33%]\n" * 80
+           + "====== warnings summary ======\ntests/t.py::test_w\n"
+           "  t.py:1: PytestWarning: TypeError: handled\n")
+    for counts in ("3 passed", "3 passed, 0 failed"):
+        assert lean.lean(raw + f"====== {counts}, 2 warnings in 0.10s ======") is None
+    assert lean.lean(raw + "====== 3 passed, 1 failed in 0.10s ======") is not None
+
+
+def test_green_jest_console():
+    raw = ("PASS suite.test.js\n" * 80 + "  \u25cf Console\n\n    console.error\n"
+           "      TypeError: handled\n    > 3 | console.error(err)\n"
+           "Test Suites: 80 passed, 80 total\nTests: 80 passed, 80 total\n")
+    assert lean.lean(raw) is None
+    assert lean.lean(raw + "FAIL other.test.js\n") is not None
+
+
+def test_green_unittest_docstring():
+    raw = "test_x (m.T.test_x)\nTypeError: invalid input ... ok\n" * 80
+    assert lean.lean(raw + "Ran 80 tests in 0.01s\n\nOK\n") is None
+
+
+def test_fixture_paths():
+    colour = lean.strip_ansi(read("pytest_v_fail_color"))
+    assert re.search(r"(?:C:\\Python\d+\\python.exe|/opt/python/python[\d.]*)", colour)
+    assert re.search(r"rootdir: (?:C:\\proj|/proj)", colour)
+    capture = import_module(f"{plugin.__name__}.scripts.capture_fixtures")
+    raw = r"C:\Users\sample\src\a.py /home/sample/lib/b.py /Users/sample/c.py"
+    assert capture.scrub(raw, REAL) == r"C:\workspace\src\a.py /workspace/lib/b.py /workspace/c.py"
+
+
+def test_readme_example():
+    header = lean.lean(read("pytest_v_fail")).splitlines()[0]
+    assert header in (REAL.parents[2] / "README.md").read_text(encoding="utf-8")

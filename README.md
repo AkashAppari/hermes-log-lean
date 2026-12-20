@@ -11,7 +11,8 @@ The raw capture must contain at least 4,000 characters or 80 LF characters.
 The hook leaves its own output alone. Before classification it strips all
 ANSI CSI sequences, including colors, cursor moves and erase commands, and
 single-line OSC sequences terminated by BEL or ESC followed by a backslash.
-It splits only on LF and requires at least six lines.
+It splits only on LF and requires at least six lines. A raw line longer
+than 4,096 UTF-8 bytes leaves the entire capture unchanged.
 
 At least five lines must be noise. Recognised test output includes
 
@@ -20,6 +21,10 @@ At least five lines must be noise. Recognised test output includes
   `test_` names may be indented and have bracketed parameters.
   Both forms require PASSED, SKIPPED or XFAIL. A parenthesised reason
   and a percentage such as [ 42%] are optional.
+- pytest summary entries starting with XFAIL or xfail.
+- Jest lines starting with `console.error` after optional indentation count
+  as passing only if the same line contains none of `●`, `FAIL`, `Expected`
+  or `Received`.
 - unittest results with `... ok`, `... skipped` or `... expected failure`
   and optional descriptions or reasons. These include indented
   `test_name (module.Class) ... ok` and two-line results with a
@@ -63,22 +68,29 @@ Unknown statuses get ordinary diagnostic and context handling.
 
 These exclusions apply only to the decision to filter. Once triggered,
 the filter keeps pytest failure sections and bare Python tracebacks together,
-including blanks and repeated lines. For blocks longer than 40 lines it keeps
-the first and last 20 with a trim marker between them. Outside blocks it keeps
-two lines before and three after each standalone diagnostic, and retains
-summary lines among the final three lines.
-It removes passing and progress noise, collapses blank runs and consecutive
-duplicates, and keeps every diagnostic in order, including repeats.
-Above 80 retained lines it shows the first
-60 and last 20 separated by a marker. If that cut would hide a diagnostic
-or any part of a retained block, or
-if processing raises an exception, Hermes receives the original capture.
+including blanks and repeated lines. For blocks longer than 40 lines it
+keeps the first and last 20 with a trim marker between them. If the middle
+contains a diagnostic or its immediate details, the hook returns the original
+capture. Outside blocks it keeps two lines before and three after a diagnostic
+and extends through consecutive indented or `E ` detail lines. After an
+exception or assertion it keeps contiguous diff lines starting with
+`-`, `+`, `?` or `!` until a blank line or block boundary. It removes
+progress noise and collapses repeated context and blank lines. Repeated
+diagnostics are retained. Summary tokens in the final three lines include
+`passed`, `failed`, `error`, `exit code`, `BUILD FAILED`, `npm ERR!`, `real`
+followed by a tab, and a leading uppercase `OK`.
+
+Above 80 retained lines it shows the first 60 and last 20 separated by a
+marker. If that cut would hide a diagnostic, start on an indented line or
+intersect a retained block, the hook returns the original capture. Processing
+exceptions also leave the capture unchanged.
 The header counts body lines including any marker and excludes itself.
 
 ## Example from pytest
 
 The verbose pytest failure capture contains 160 passing tests and two
-failures. The filtered output begins with this header.
+failures. The 213 input lines become 38 body lines, or 39 lines including
+this header.
 
 ~~~text
 [log-lean] 213 lines -> 38 lines; full output kept by Hermes
@@ -105,7 +117,9 @@ Move the installed `~/.hermes/plugins/log-lean/` directory outside
 
 Run `pytest -q`, `python -m pytest -q` and `python -m compileall .` from the checkout.
 
-`tests/fixtures/real/` holds verbatim captures of pytest, unittest and Python runs.
+`tests/fixtures/real/` holds scrubbed pytest, unittest and Python captures.
+The script forces LF, concatenates stdout then stderr, and replaces local
+paths, account and host names, emails and token-like strings before writing.
 Regenerate them with `python scripts/capture_fixtures.py` from the checkout.
 
 Inspired by the MIT-licensed `run-lean.mjs` command wrapper in

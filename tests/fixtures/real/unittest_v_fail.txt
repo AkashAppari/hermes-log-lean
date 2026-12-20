@@ -5,7 +5,7 @@ test_ok (__main__.T.test_ok) ... ok
 FAIL: test_bad (__main__.T.test_bad)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\uni_test.py", line 8, in test_bad
+  File "C:\proj\uni_test.py", line 8, in test_bad
     self.assertEqual(3 * 3, 10, "math is broken")
 AssertionError: 9 != 10 : math is broken
 

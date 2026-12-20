@@ -318,3 +318,32 @@ def test_only_lf_splits_lines(diagnostic):
 def test_separators_and_nonconsecutive_context():
     block = "-----\n|\nERROR\ncontext\nok 1\ncontext"
     assert lean.lean("ok 1\n" * 80 + block).partition("\n")[2] == block.replace("ok 1\n", "")
+
+
+@pytest.mark.parametrize("status", [
+    "--- SKIP: TestTypeError (0.00s)",
+    "test module::TypeError ... ignored\ntest module::TypeError ... bench: 42",
+    "XFAIL tests/test_x.py::test_x - AssertionError\nxfail TypeError",
+    "test_x (module.T) ... skipped 'expected ERROR'",
+    "  console.error TypeError: handled",
+])
+def test_green_status(status):
+    assert lean.lean("ok 1\n" * 80 + status) is None
+
+
+@pytest.mark.parametrize("marker", ["\u25cf", "FAIL", "Expected", "Received"])
+def test_console_failure(marker):
+    assert lean.lean("ok 1\n" * 80 + f"console.error TypeError {marker}") is not None
+
+
+@pytest.mark.parametrize("line", ["=" * 200_000 + "/", "id::" * 125_000, "] SKIPPED (" * 10_000])
+def test_oversize_line(line):
+    start = perf_counter()
+    assert lean.lean("ok 1\n" * 80 + "ERROR\n" + line) is None
+    assert perf_counter() - start < 2
+
+
+def test_byte_limit_and_summary():
+    prefix = "ok 1\n" * 80 + "ERROR\n"
+    assert lean.lean(prefix + "x" * 4096 + "\nOK").endswith("\nOK")
+    assert lean.lean(prefix + "\u00e9" * 2049) is None

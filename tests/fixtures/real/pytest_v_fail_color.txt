@@ -1,7 +1,7 @@
 [1m============================= test session starts =============================[0m
-platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\moxap\AppData\Local\Programs\Python\Python312\python.exe
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Python313\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk
+rootdir: C:\proj
 plugins: anyio-4.16.0
 [1mcollecting ... [0mcollected 162 items
 
@@ -169,7 +169,7 @@ tests/test_demo.py::test_demo_fails [31mFAILED[0m[31m                        
 tests/test_demo.py::test_another_fails [31mFAILED[0m[31m                            [100%][0m
 
 ================================== FAILURES ===================================
-[31m[1m_______________________________ test_demo_fails _______________________________[0m
+[31m[<redacted> test_demo_fails _______________________________[0m
 
     [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_demo_fails[39;49;00m():[90m[39;49;00m
         got = [94m24[39;49;00m[90m[39;49;00m
@@ -210,4 +210,4 @@ tests/test_demo.py::test_another_fails [31mFAILED[0m[31m                     
   [0m[92m+     'a': 1,[39;49;00m[90m[39;49;00m
   [0m?          ^[90m[39;49;00m
   [0m[90m [39;49;00m }[90m[39;49;00m
-[31m======================== [31m[1m2 failed[0m, [32m160 passed[0m[31m in 0.14s[0m[31m ========================[0m
+[31m======================== [31m[1m2 failed[0m, [32m160 passed[0m[31m in 0.15s[0m[31m ========================[0m

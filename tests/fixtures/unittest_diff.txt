@@ -1,0 +1,7 @@
+FAIL: test_bad (m.T.test_bad)
+Traceback (most recent call last):
+  File "m.py", line 9, in test_bad
+    self.assertEqual(a, b)
+AssertionError: 'left' != 'right'
+- left
++ right
