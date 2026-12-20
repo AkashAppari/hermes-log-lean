@@ -110,6 +110,13 @@ tests/test_lean.py   # pytest
 11. output near the 80-line cap → trim marker present, first 60 + last 20 kept
 12. pathological input (single 200 KB line) → returns within 100 ms or `None`, never raises
 
+## Attribution and provenance
+
+This is **not a fork and copies no code**. The idea comes from `0xdierich/token-saver-hub`'s
+`run-lean.mjs` (MIT, 190 lines) — a wrapper that filters one command's output. This plugin is an
+independent implementation of a different thing (a Hermes hook, not a wrapper). Say so in the
+README, credit the inspiration by name and link, and keep the licence MIT.
+
 ## Constraints
 
 - Python 3.11+ syntax; **stdlib only**; no dependencies; no `print` in library code
