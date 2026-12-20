@@ -1,0 +1,196 @@
+from importlib import import_module
+from pathlib import Path
+from random import Random
+from unittest.mock import Mock
+
+import pytest
+
+plugin = import_module(Path(__file__).resolve().parents[1].name)
+lean = import_module(f"{plugin.__name__}.lean")
+
+
+@pytest.mark.parametrize("noise, failure, summary", [
+    ("".join(f"ok {i}\n" for i in range(300)), "FAILED tests/test_api.py", "1 failed, 300 passed"),
+    ("  ✓ works\n" * 200, "FAIL api.test.js\nExpected: 1\nReceived: 2", "1 failed, 200 passed"),
+    ("npm http fetch\nDownloading lib\nCollecting foo\n" * 40, "npm ERR! build", "exit code 1"),
+])
+def test_noisy_runs(noise, failure, summary):
+    raw = noise + failure + "\n" + "unrelated\n" * 10 + summary + "\n"
+    result = lean.lean(raw)
+    body = [*failure.splitlines(), "unrelated", summary]
+    assert result.splitlines() == [
+        f"[log-lean] {len(raw.splitlines())} lines -> {len(body)} lines; full output kept by Hermes",
+        *body,
+    ]
+    assert result.endswith("\n")
+    assert lean.lean(result) == result
+
+
+def test_rust_context():
+    chatter = [f"Compiling lib{i}" for i in range(150)]
+    block = ["thread 'main' panicked at src/main.rs", "bounds", "stack", "frame"]
+    raw = "\n".join(["50%"] * 5 + chatter[:75] + block + chatter[75:])
+    result = lean.lean(raw)
+    assert result.splitlines()[1:] == chatter[73:75] + block
+    assert not result.endswith("\n")
+
+
+@pytest.mark.parametrize("raw", [
+    "PASS suite\n" * 500,
+    "ok 1\n" * 78 + "ERROR\n",
+    "context\n" * 100 + "ok 1\n" * 4 + "ERROR",
+    "FAILED " + "x" * 200_000,
+])
+def test_unchanged(raw):
+    assert lean.lean(raw) is None
+
+
+def test_ansi():
+    raw = "\x1b[32m✓ pass\x1b[0m\n" * 79
+    raw += "\x1b]8;;https://example.org\x07\x1b[31mERROR\x1b[0m\x1b]8;;\x1b\\\n"
+    assert lean.lean(raw).splitlines()[1:] == ["ERROR"]
+
+
+def test_size_and_noise_boundaries():
+    raw = "x" * 3984 + "\n" + ".\n" * 5 + "ERROR"
+    assert len(raw) == 4000
+    assert lean.lean(raw)
+    assert lean.lean(raw[1:]) is None
+
+
+def test_overlaps_and_blanks():
+    raw = "PASS suite\n" * 90 + "PASS ERROR\n\n  \nTypeError\ntrace\ntrace\nPASS 2 passed"
+    assert lean.lean(raw).splitlines()[1:] == ["PASS ERROR", "", "TypeError", "trace", "PASS 2 passed"]
+
+
+def test_cap():
+    body = [f"line {i}" for i in range(82)]
+    for i in range(2, 82, 6):
+        body[i] = f"ERROR {i}"
+    raw = "ok 1\n" * 5 + "\n".join(body)
+    assert lean.lean(raw).splitlines()[1:] == body[:60] + ["[... trimmed by log-lean ...]"] + body[-20:]
+    assert lean.lean(raw.replace("line 61", "fatal: missing")) is None
+
+
+def test_hook_and_exception(monkeypatch):
+    ctx = Mock()
+    plugin.register(ctx)
+    name, hook = ctx.register_hook.call_args.args
+    assert name == "transform_terminal_output"
+    assert hook(output=42) is None
+    raw = "ok 1\n" * 80 + "ERROR"
+    assert hook(output=raw, command="demo") == lean.lean(raw)
+    monkeypatch.setattr(lean, "select", Mock(side_effect=ValueError))
+    assert hook(output=raw) is None
+
+
+@pytest.mark.parametrize("block, expected", [
+    (["ERROR a"] + ["y"] * 10 + ["exit code 1"] * 2 + ["z", "q"],
+     ["ERROR a", "y", "exit code 1"]),
+    (["foo", "x", "x", "x", "same", "same", "ctx", "ERROR boom"],
+     ["same", "ctx", "ERROR boom"]),
+])
+def test_first_visible_duplicate(block, expected):
+    assert lean.lean("ok 1\n" * 80 + "\n".join(block)).splitlines()[1:] == expected
+
+
+def test_osc_cannot_consume_following_lines():
+    raw = "ok 1\n" * 80 + "\x1b]0;title\nERROR first\nmore\x07\nERROR second"
+    result = lean.lean(raw).splitlines()
+    assert result[0].startswith("[log-lean] 84 lines ->")
+    assert result[1:] == raw.splitlines()[-4:]
+
+
+def test_failure_order_and_multiplicity():
+    rng = Random(731)
+    choices = ["ERROR a", "FAILED b", "fatal: missing", "PASS TypeError",
+               "ok 1", "50%", "PASS suite", "", "  ", "context", "exit code 1"]
+    wrappers = [
+        ("", ""),
+        ("\x1b[31m", "\x1b[0m"),
+        ("\x1b]8;;url\x07", "\x1b]8;;\x07"),
+        ("\x1b]8;;url\x1b\\", "\x1b]8;;\x1b\\"),
+    ]
+    for _ in range(300):
+        lines = ["ok 1"] * 80
+        for _ in range(rng.randint(10, 70)):
+            lines.append(lines[-1] if rng.random() < 0.25 else rng.choice(choices))
+        wrapped = []
+        for line in lines:
+            start, end = rng.choice(wrappers)
+            wrapped.append(start + line + end)
+        # Allowing LF in the OSC class ([^\x07\x1b\n]* -> [^\x07\x1b]*)
+        # swallows the diagnostic between these deliberately unmatched controls.
+        probe = ["\x1b]0;title", "ERROR first", "more\x07", "ERROR last"]
+        expected = [line for line in lines + probe if lean._FAILURE.search(line)]
+        result = lean.lean("\n".join(wrapped + probe))
+        assert result is not None
+        actual = [line for line in result.split("\n")[1:] if lean._FAILURE.search(line)]
+        assert actual == expected
+
+    # Adjacent windows retain all 82 lines. Only the inserted failure is cut.
+    body = [f"context {rng.randrange(1000)} {i}" for i in range(82)]
+    for i in range(2, len(body), 6):
+        body[i] = rng.choice(choices[:3])
+    raw = "ok 1\n" * 80
+    assert "[... trimmed by log-lean ...]" in lean.lean(raw + "\n".join(body))
+    body[rng.choice([60, 61])] = "ERROR middle"
+    assert lean.lean(raw + "\n".join(body)) is None
+
+
+def test_csi_before_anchored_error():
+    raw = "ok 1\n" * 80 + "\x1b[2Kerror: linker failed"
+    assert lean.lean(raw).splitlines()[1:] == ["error: linker failed"]
+
+
+@pytest.mark.parametrize("word", ["failed", "assert", "error:", "Exception", "Traceback"])
+def test_log_failure(word):
+    line = f"2026-12-20 12:00:00 ERROR {word}"
+    assert lean.lean("ok 1\n" * 80 + line).splitlines()[1:] == [line]
+
+
+def test_blanks_do_not_count_as_noise():
+    assert lean.lean("plain\n" * 100 + "\n" * 5 + "ERROR\n") is None
+
+
+@pytest.mark.parametrize("summary", [
+    "tests/test_x.py::test_rejects_TypeError PASSED                    [ 50%]",
+    "tests/test_log.py::test_level[ERROR] PASSED",
+    "✔ rejects TypeError (0.4ms)",
+    "ok 81 rejects TypeError",
+    "ok - rejects TypeError",
+    "ok rejects TypeError",
+    "test_rejects_TypeError (tests.test_x.T.test_rejects_TypeError) ... ok",
+    "--- PASS: TestTypeError (0.00s)",
+    "=== RUN   TestUnhandledRejection",
+    "  test_throws TypeError ok",
+    "2026-12-20 12:00:00 ERROR retrying (expected in test)",
+    "[ERROR] retrying",
+    "INFO ERROR retrying",
+    "PASS handles TypeError",
+    "ok 81 - rejects TypeError",
+    "test.py::test_throws TypeError PASSED",
+    "  test_throws TypeError",
+    "handles TypeError SUCCESS",
+    "failures: 0",
+    "Executed 100 of 100 SUCCESS (0 ERROR)",
+])
+def test_clean_run(summary):
+    assert lean.lean("ok 1\n" * 80 + summary) is None
+
+
+@pytest.mark.parametrize("diagnostic", [
+    "ERROR a\x0cb\u2028c",
+    "ERROR " + "frame\r" * 100 + "done\n",
+    "ERROR details\r\n",
+])
+def test_only_lf_splits_lines(diagnostic):
+    raw = ("ok 1\r\n" * 80) + diagnostic
+    assert lean.lean(raw) == (
+        "[log-lean] 81 lines -> 1 line; full output kept by Hermes\n" + diagnostic
+    )
+
+
+def test_separators_and_nonconsecutive_context():
+    block = "-----\n|\nERROR\ncontext\nok 1\ncontext"
+    assert lean.lean("ok 1\n" * 80 + block).partition("\n")[2] == block.replace("ok 1\n", "")

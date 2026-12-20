@@ -1,0 +1,7 @@
+name: log-lean
+version: "0.1.0"
+description: "A Hermes Agent plugin for noisy test and build failures."
+author: Akash Appari
+requires_hermes: ">=0.21"
+provides_hooks:
+  - transform_terminal_output
