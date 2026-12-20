@@ -55,8 +55,9 @@ def test_status_in_failure_context(line):
     ("✓ ok_12 (2 ms)", "✓ rejects TypeError (3 ms)", "Tests: 1 failed? no"),
     ("test_ok_{i} (m.T.test_ok_{i}) ... ok", "test_s (m.T.test_s) ... skipped 'TypeError path'",
      "OK (skipped=1)"),
-    ("test_ok_{i} (m.T) ... ok", "test_s (m.T)\n Doctest: rejects TypeError: ... ok\n"
-     "  test_name (module.Class) ... ok assert TypeError", "OK"),
+    ("test_ok_{i} (m.T) ... ok", "test_s (__main__.T.test_s)\n"
+     "Rejects TypeError: invalid input. ... ok", "OK"),
+    ("✓ renders {i}", "PASS src/TypeError.test.js\n  ● TypeError › renders", "81 passed"),
     ("--- PASS: TestOk{i}", "=== SKIP TestTypeError\n--- SKIP: TestTypeError (0.00s)", "PASS"),
     ("test tests::ok_{i} ... ok", "test tests::TypeError ... ignored\n"
      "test tests::TypeError ... bench: 1,234 ns/iter", "test result: ok"),
@@ -73,12 +74,56 @@ def test_verbose_passing_run(passing, status, summary):
 
 
 @pytest.mark.parametrize("line", [
-    "test_s (m.T)", " Doctest: example ... ok", "  test_name (module.Class) ... ok description",
+    "test_s (m.T)", "  test_name (module.Class) ... ok description",
     "=== SKIP TestX", "--- SKIP: TestX (0.00s)", "test tests::x ... ignored",
     "test tests::x ... bench: 1,234 ns/iter",
 ])
 def test_runner_noise(line):
     assert lean.classify(line) is lean.Kind.NOISE
+
+
+def test_parameterized_passes():
+    lines = [f"tests/t.py::test_x[{param}]  PASSED  [ 50%]"
+             for param in ("a:b", "/path/x.py", "case-1:two")]
+    assert all(lean.classify(line) is lean.Kind.NOISE for line in lines)
+    assert lean.lean("\n".join(lines * 30 + ["tests/t.py::test_TypeError[a:b] PASSED"])) is None
+
+
+@pytest.mark.parametrize("status", ["ok", "skipped 'reason'", "expected failure"])
+def test_docstring_result(status):
+    lines = ["test_s (m.T.test_s)", f"Rejects TypeError: invalid input. ... {status}"]
+    assert lean._classify_lines(lines) == [lean.Kind.NOISE] * 2
+    assert lean.lean("\n".join(lines * 45)) is None
+
+
+@pytest.mark.parametrize("prefix,count", [("test_a[", 50000), ("  test_a[", 10000)])
+def test_long_bracket_dump(prefix, count):
+    raw = "ok 1\n" * 80 + "ERROR\n" + prefix + "] SKIPPED (" * count + "x"
+    start = perf_counter()
+    assert lean.lean(raw) is None
+    assert perf_counter() - start < 1
+
+
+def test_unittest_traceback():
+    capture = """test_bad (__main__.T.test_bad) ... ERROR
+
+======================================================================
+ERROR: test_bad (__main__.T.test_bad)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_demo.py", line 4, in test_bad
+    self.parse()
+  File "test_demo.py", line 6, in parse
+    int("bad")
+ValueError: invalid literal for int() with base 10: 'bad'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+"""
+    result = lean.lean("test_ok (m.T.test_ok) ... ok\n" * 80 + capture)
+    assert "ValueError: invalid literal for int() with base 10: 'bad'" in result.splitlines()
 
 
 @pytest.mark.parametrize("size", [200_000, 500_000])

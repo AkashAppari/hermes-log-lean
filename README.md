@@ -11,19 +11,24 @@ The raw capture must contain at least 4,000 characters or 80 LF characters.
 The hook leaves its own output alone. Before classification it strips all
 ANSI CSI sequences, including colors, cursor moves and erase commands, and
 single-line OSC sequences terminated by BEL or ESC followed by a backslash.
-It splits only on LF and requires at least six lines.
+It splits only on LF and requires at least six lines. If any raw line
+exceeds 4,096 characters (4 KB of ASCII), the hook returns the original
+capture without classifying lines.
 
 At least five lines must be noise. Recognised test output includes
 
-- pytest node IDs containing `::` must start in column 0. Each component
-  allows up to 200 characters excluding whitespace and colons. Bare
+- pytest node IDs must start in column 0 and have up to 200 non-whitespace
+  characters before the `::` separator and up to 400 after it. Bracketed
+  parameters may contain colons, as in `tests/t.py::test_x[a:b]`. Bare
   `test_` names may be indented and have bracketed parameters.
   Both forms require PASSED, SKIPPED or XFAIL. A parenthesised reason
   and a percentage such as [ 42%] are optional.
 - unittest results with `... ok`, `... skipped` or `... expected failure`
   and optional descriptions or reasons. These include indented
   `test_name (module.Class) ... ok` and two-line results with a
-  `test_name (module.Class)` header and a `Doctest:` result line.
+  `test_name (module.Class)` header followed by the docstring and status,
+  such as `Rejects invalid input. ... ok`.
+- Jest headings such as `● TypeError › renders` under a passing suite.
 - Cargo results like `test module::name ... ok`, including `ignored`
   and benchmark results such as `bench: 1,234 ns/iter`.
 - Go lines starting with === RUN, === PAUSE, === CONT, === NAME, === SKIP,
@@ -36,7 +41,9 @@ column one with npm WARN, npm http, Downloading, Collecting, Installing
 collected or Resolving dependencies. Blank lines and ordinary compiler
 chatter do not count. A diagnostic takes precedence over noise.
 Diagnostics include `FAILED`, `ERROR` and Jest headings starting with
-`●` followed by whitespace.
+`●` followed by whitespace outside passing suites. Python traceback
+endings with class names ending in Error, Exception or Warning are
+retained as diagnostics.
 
 At least one diagnostic must remain after ignoring zero counts
 (failure: 0, failures: 0 and 0 ERROR) and these passing formats.
@@ -51,7 +58,7 @@ Unknown statuses get ordinary diagnostic and context handling.
   XPASS, node IDs followed by an error class and PASSED, and indented
   `test_` names followed by an error class ending in Error and optional ok.
   These extra forms do not count toward the noise minimum.
-- Only lines starting with `PASS` or TAP `ok` and lines ending in `SUCCESS`
+- Lines starting with the word `PASS` or `ok` and lines ending in `SUCCESS`
   (without standalone FAIL, FAILED or ERROR) allow an override. A diagnostic
   on such a line can open the gate if it also contains `assert`, `panic`,
   `Error Trace`, `Traceback` or the substring `rror:`.
