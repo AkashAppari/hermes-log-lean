@@ -118,10 +118,10 @@ FAILED tests/test_demo.py::test_bad - assert 24 == 29
     raw = "\n".join(["collected 201 items", *passes, failure])
     kinds = [lean.classify(line) for line in raw.splitlines()]
     assert kinds.count(lean.Kind.NOISE) == 200
-    assert kinds.count(lean.Kind.FAILURE) == 4
+    assert kinds.count(lean.Kind.FAILURE) == 5
     result = lean.lean(raw)
     assert isinstance(result, str)
-    assert len(result.splitlines()[1:]) == 12
+    assert result.splitlines()[1:] == failure.splitlines()
     assert result.splitlines()[-1] == failure.splitlines()[-1]
     assert "E       assert 24 == 29" in result.splitlines()
     assert "FAILED tests/test_demo.py::test_bad" in result

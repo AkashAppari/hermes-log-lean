@@ -1,0 +1,283 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\moxap\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk
+plugins: anyio-4.16.0
+collecting ... collected 82 items
+
+longpkg/tests/test_long.py::test_ok[0] PASSED                            [  1%]
+longpkg/tests/test_long.py::test_ok[1] PASSED                            [  2%]
+longpkg/tests/test_long.py::test_ok[2] PASSED                            [  3%]
+longpkg/tests/test_long.py::test_ok[3] PASSED                            [  4%]
+longpkg/tests/test_long.py::test_ok[4] PASSED                            [  6%]
+longpkg/tests/test_long.py::test_ok[5] PASSED                            [  7%]
+longpkg/tests/test_long.py::test_ok[6] PASSED                            [  8%]
+longpkg/tests/test_long.py::test_ok[7] PASSED                            [  9%]
+longpkg/tests/test_long.py::test_ok[8] PASSED                            [ 10%]
+longpkg/tests/test_long.py::test_ok[9] PASSED                            [ 12%]
+longpkg/tests/test_long.py::test_ok[10] PASSED                           [ 13%]
+longpkg/tests/test_long.py::test_ok[11] PASSED                           [ 14%]
+longpkg/tests/test_long.py::test_ok[12] PASSED                           [ 15%]
+longpkg/tests/test_long.py::test_ok[13] PASSED                           [ 17%]
+longpkg/tests/test_long.py::test_ok[14] PASSED                           [ 18%]
+longpkg/tests/test_long.py::test_ok[15] PASSED                           [ 19%]
+longpkg/tests/test_long.py::test_ok[16] PASSED                           [ 20%]
+longpkg/tests/test_long.py::test_ok[17] PASSED                           [ 21%]
+longpkg/tests/test_long.py::test_ok[18] PASSED                           [ 23%]
+longpkg/tests/test_long.py::test_ok[19] PASSED                           [ 24%]
+longpkg/tests/test_long.py::test_ok[20] PASSED                           [ 25%]
+longpkg/tests/test_long.py::test_ok[21] PASSED                           [ 26%]
+longpkg/tests/test_long.py::test_ok[22] PASSED                           [ 28%]
+longpkg/tests/test_long.py::test_ok[23] PASSED                           [ 29%]
+longpkg/tests/test_long.py::test_ok[24] PASSED                           [ 30%]
+longpkg/tests/test_long.py::test_ok[25] PASSED                           [ 31%]
+longpkg/tests/test_long.py::test_ok[26] PASSED                           [ 32%]
+longpkg/tests/test_long.py::test_ok[27] PASSED                           [ 34%]
+longpkg/tests/test_long.py::test_ok[28] PASSED                           [ 35%]
+longpkg/tests/test_long.py::test_ok[29] PASSED                           [ 36%]
+longpkg/tests/test_long.py::test_ok[30] PASSED                           [ 37%]
+longpkg/tests/test_long.py::test_ok[31] PASSED                           [ 39%]
+longpkg/tests/test_long.py::test_ok[32] PASSED                           [ 40%]
+longpkg/tests/test_long.py::test_ok[33] PASSED                           [ 41%]
+longpkg/tests/test_long.py::test_ok[34] PASSED                           [ 42%]
+longpkg/tests/test_long.py::test_ok[35] PASSED                           [ 43%]
+longpkg/tests/test_long.py::test_ok[36] PASSED                           [ 45%]
+longpkg/tests/test_long.py::test_ok[37] PASSED                           [ 46%]
+longpkg/tests/test_long.py::test_ok[38] PASSED                           [ 47%]
+longpkg/tests/test_long.py::test_ok[39] PASSED                           [ 48%]
+longpkg/tests/test_long.py::test_ok[40] PASSED                           [ 50%]
+longpkg/tests/test_long.py::test_ok[41] PASSED                           [ 51%]
+longpkg/tests/test_long.py::test_ok[42] PASSED                           [ 52%]
+longpkg/tests/test_long.py::test_ok[43] PASSED                           [ 53%]
+longpkg/tests/test_long.py::test_ok[44] PASSED                           [ 54%]
+longpkg/tests/test_long.py::test_ok[45] PASSED                           [ 56%]
+longpkg/tests/test_long.py::test_ok[46] PASSED                           [ 57%]
+longpkg/tests/test_long.py::test_ok[47] PASSED                           [ 58%]
+longpkg/tests/test_long.py::test_ok[48] PASSED                           [ 59%]
+longpkg/tests/test_long.py::test_ok[49] PASSED                           [ 60%]
+longpkg/tests/test_long.py::test_ok[50] PASSED                           [ 62%]
+longpkg/tests/test_long.py::test_ok[51] PASSED                           [ 63%]
+longpkg/tests/test_long.py::test_ok[52] PASSED                           [ 64%]
+longpkg/tests/test_long.py::test_ok[53] PASSED                           [ 65%]
+longpkg/tests/test_long.py::test_ok[54] PASSED                           [ 67%]
+longpkg/tests/test_long.py::test_ok[55] PASSED                           [ 68%]
+longpkg/tests/test_long.py::test_ok[56] PASSED                           [ 69%]
+longpkg/tests/test_long.py::test_ok[57] PASSED                           [ 70%]
+longpkg/tests/test_long.py::test_ok[58] PASSED                           [ 71%]
+longpkg/tests/test_long.py::test_ok[59] PASSED                           [ 73%]
+longpkg/tests/test_long.py::test_ok[60] PASSED                           [ 74%]
+longpkg/tests/test_long.py::test_ok[61] PASSED                           [ 75%]
+longpkg/tests/test_long.py::test_ok[62] PASSED                           [ 76%]
+longpkg/tests/test_long.py::test_ok[63] PASSED                           [ 78%]
+longpkg/tests/test_long.py::test_ok[64] PASSED                           [ 79%]
+longpkg/tests/test_long.py::test_ok[65] PASSED                           [ 80%]
+longpkg/tests/test_long.py::test_ok[66] PASSED                           [ 81%]
+longpkg/tests/test_long.py::test_ok[67] PASSED                           [ 82%]
+longpkg/tests/test_long.py::test_ok[68] PASSED                           [ 84%]
+longpkg/tests/test_long.py::test_ok[69] PASSED                           [ 85%]
+longpkg/tests/test_long.py::test_ok[70] PASSED                           [ 86%]
+longpkg/tests/test_long.py::test_ok[71] PASSED                           [ 87%]
+longpkg/tests/test_long.py::test_ok[72] PASSED                           [ 89%]
+longpkg/tests/test_long.py::test_ok[73] PASSED                           [ 90%]
+longpkg/tests/test_long.py::test_ok[74] PASSED                           [ 91%]
+longpkg/tests/test_long.py::test_ok[75] PASSED                           [ 92%]
+longpkg/tests/test_long.py::test_ok[76] PASSED                           [ 93%]
+longpkg/tests/test_long.py::test_ok[77] PASSED                           [ 95%]
+longpkg/tests/test_long.py::test_ok[78] PASSED                           [ 96%]
+longpkg/tests/test_long.py::test_ok[79] PASSED                           [ 97%]
+longpkg/tests/test_long.py::test_nested_failure FAILED                   [ 98%]
+longpkg/tests/test_long.py::test_assert_failure FAILED                   [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_nested_failure _____________________________
+
+    def test_nested_failure():
+>       nest_src.f0()
+
+longpkg\tests\test_long.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+longpkg\tests\nest_src.py:1: in f0
+    def f0(): return f1()
+                     ^^^^
+longpkg\tests\nest_src.py:2: in f1
+    def f1(): return f2()
+                     ^^^^
+longpkg\tests\nest_src.py:3: in f2
+    def f2(): return f3()
+                     ^^^^
+longpkg\tests\nest_src.py:4: in f3
+    def f3(): return f4()
+                     ^^^^
+longpkg\tests\nest_src.py:5: in f4
+    def f4(): return f5()
+                     ^^^^
+longpkg\tests\nest_src.py:6: in f5
+    def f5(): return f6()
+                     ^^^^
+longpkg\tests\nest_src.py:7: in f6
+    def f6(): return f7()
+                     ^^^^
+longpkg\tests\nest_src.py:8: in f7
+    def f7(): return f8()
+                     ^^^^
+longpkg\tests\nest_src.py:9: in f8
+    def f8(): return f9()
+                     ^^^^
+longpkg\tests\nest_src.py:10: in f9
+    def f9(): return f10()
+                     ^^^^^
+longpkg\tests\nest_src.py:11: in f10
+    def f10(): return f11()
+                      ^^^^^
+longpkg\tests\nest_src.py:12: in f11
+    def f11(): return f12()
+                      ^^^^^
+longpkg\tests\nest_src.py:13: in f12
+    def f12(): return f13()
+                      ^^^^^
+longpkg\tests\nest_src.py:14: in f13
+    def f13(): return f14()
+                      ^^^^^
+longpkg\tests\nest_src.py:15: in f14
+    def f14(): return f15()
+                      ^^^^^
+longpkg\tests\nest_src.py:16: in f15
+    def f15(): return f16()
+                      ^^^^^
+longpkg\tests\nest_src.py:17: in f16
+    def f16(): return f17()
+                      ^^^^^
+longpkg\tests\nest_src.py:18: in f17
+    def f17(): return f18()
+                      ^^^^^
+longpkg\tests\nest_src.py:19: in f18
+    def f18(): return f19()
+                      ^^^^^
+longpkg\tests\nest_src.py:20: in f19
+    def f19(): return f20()
+                      ^^^^^
+longpkg\tests\nest_src.py:21: in f20
+    def f20(): return f21()
+                      ^^^^^
+longpkg\tests\nest_src.py:22: in f21
+    def f21(): return f22()
+                      ^^^^^
+longpkg\tests\nest_src.py:23: in f22
+    def f22(): return f23()
+                      ^^^^^
+longpkg\tests\nest_src.py:24: in f23
+    def f23(): return f24()
+                      ^^^^^
+longpkg\tests\nest_src.py:25: in f24
+    def f24(): return f25()
+                      ^^^^^
+longpkg\tests\nest_src.py:26: in f25
+    def f25(): return f26()
+                      ^^^^^
+longpkg\tests\nest_src.py:27: in f26
+    def f26(): return f27()
+                      ^^^^^
+longpkg\tests\nest_src.py:28: in f27
+    def f27(): return f28()
+                      ^^^^^
+longpkg\tests\nest_src.py:29: in f28
+    def f28(): return f29()
+                      ^^^^^
+longpkg\tests\nest_src.py:30: in f29
+    def f29(): return f30()
+                      ^^^^^
+longpkg\tests\nest_src.py:31: in f30
+    def f30(): return f31()
+                      ^^^^^
+longpkg\tests\nest_src.py:32: in f31
+    def f31(): return f32()
+                      ^^^^^
+longpkg\tests\nest_src.py:33: in f32
+    def f32(): return f33()
+                      ^^^^^
+longpkg\tests\nest_src.py:34: in f33
+    def f33(): return f34()
+                      ^^^^^
+longpkg\tests\nest_src.py:35: in f34
+    def f34(): return f35()
+                      ^^^^^
+longpkg\tests\nest_src.py:36: in f35
+    def f35(): return f36()
+                      ^^^^^
+longpkg\tests\nest_src.py:37: in f36
+    def f36(): return f37()
+                      ^^^^^
+longpkg\tests\nest_src.py:38: in f37
+    def f37(): return f38()
+                      ^^^^^
+longpkg\tests\nest_src.py:39: in f38
+    def f38(): return f39()
+                      ^^^^^
+longpkg\tests\nest_src.py:40: in f39
+    def f39(): return f40()
+                      ^^^^^
+longpkg\tests\nest_src.py:41: in f40
+    def f40(): return f41()
+                      ^^^^^
+longpkg\tests\nest_src.py:42: in f41
+    def f41(): return f42()
+                      ^^^^^
+longpkg\tests\nest_src.py:43: in f42
+    def f42(): return f43()
+                      ^^^^^
+longpkg\tests\nest_src.py:44: in f43
+    def f43(): return f44()
+                      ^^^^^
+longpkg\tests\nest_src.py:45: in f44
+    def f44(): return f45()
+                      ^^^^^
+longpkg\tests\nest_src.py:46: in f45
+    def f45(): return f46()
+                      ^^^^^
+longpkg\tests\nest_src.py:47: in f46
+    def f46(): return f47()
+                      ^^^^^
+longpkg\tests\nest_src.py:48: in f47
+    def f47(): return f48()
+                      ^^^^^
+longpkg\tests\nest_src.py:49: in f48
+    def f48(): return f49()
+                      ^^^^^
+longpkg\tests\nest_src.py:50: in f49
+    def f49(): return f50()
+                      ^^^^^
+longpkg\tests\nest_src.py:51: in f50
+    def f50(): return f51()
+                      ^^^^^
+longpkg\tests\nest_src.py:52: in f51
+    def f51(): return f52()
+                      ^^^^^
+longpkg\tests\nest_src.py:53: in f52
+    def f52(): return f53()
+                      ^^^^^
+longpkg\tests\nest_src.py:54: in f53
+    def f53(): return f54()
+                      ^^^^^
+longpkg\tests\nest_src.py:55: in f54
+    def f54(): return f55()
+                      ^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+>   def f55(): raise ValueError('deep boom at frame 55')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: deep boom at frame 55
+
+longpkg\tests\nest_src.py:56: ValueError
+_____________________________ test_assert_failure _____________________________
+
+    def test_assert_failure():
+>       assert len("abcd") == 3
+E       AssertionError: assert 4 == 3
+E        +  where 4 = len('abcd')
+
+longpkg\tests\test_long.py:12: AssertionError
+=========================== short test summary info ===========================
+FAILED longpkg/tests/test_long.py::test_nested_failure - ValueError: deep boom at frame 55
+FAILED longpkg/tests/test_long.py::test_assert_failure - AssertionError: assert 4 == 3
+ +  where 4 = len('abcd')
+======================== 2 failed, 80 passed in 0.10s =========================

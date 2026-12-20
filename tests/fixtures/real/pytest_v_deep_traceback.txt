@@ -1,0 +1,127 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\moxap\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk
+plugins: anyio-4.16.0
+collecting ... collected 82 items
+
+deep/tests/test_deep.py::test_ok[0] PASSED                               [  1%]
+deep/tests/test_deep.py::test_ok[1] PASSED                               [  2%]
+deep/tests/test_deep.py::test_ok[2] PASSED                               [  3%]
+deep/tests/test_deep.py::test_ok[3] PASSED                               [  4%]
+deep/tests/test_deep.py::test_ok[4] PASSED                               [  6%]
+deep/tests/test_deep.py::test_ok[5] PASSED                               [  7%]
+deep/tests/test_deep.py::test_ok[6] PASSED                               [  8%]
+deep/tests/test_deep.py::test_ok[7] PASSED                               [  9%]
+deep/tests/test_deep.py::test_ok[8] PASSED                               [ 10%]
+deep/tests/test_deep.py::test_ok[9] PASSED                               [ 12%]
+deep/tests/test_deep.py::test_ok[10] PASSED                              [ 13%]
+deep/tests/test_deep.py::test_ok[11] PASSED                              [ 14%]
+deep/tests/test_deep.py::test_ok[12] PASSED                              [ 15%]
+deep/tests/test_deep.py::test_ok[13] PASSED                              [ 17%]
+deep/tests/test_deep.py::test_ok[14] PASSED                              [ 18%]
+deep/tests/test_deep.py::test_ok[15] PASSED                              [ 19%]
+deep/tests/test_deep.py::test_ok[16] PASSED                              [ 20%]
+deep/tests/test_deep.py::test_ok[17] PASSED                              [ 21%]
+deep/tests/test_deep.py::test_ok[18] PASSED                              [ 23%]
+deep/tests/test_deep.py::test_ok[19] PASSED                              [ 24%]
+deep/tests/test_deep.py::test_ok[20] PASSED                              [ 25%]
+deep/tests/test_deep.py::test_ok[21] PASSED                              [ 26%]
+deep/tests/test_deep.py::test_ok[22] PASSED                              [ 28%]
+deep/tests/test_deep.py::test_ok[23] PASSED                              [ 29%]
+deep/tests/test_deep.py::test_ok[24] PASSED                              [ 30%]
+deep/tests/test_deep.py::test_ok[25] PASSED                              [ 31%]
+deep/tests/test_deep.py::test_ok[26] PASSED                              [ 32%]
+deep/tests/test_deep.py::test_ok[27] PASSED                              [ 34%]
+deep/tests/test_deep.py::test_ok[28] PASSED                              [ 35%]
+deep/tests/test_deep.py::test_ok[29] PASSED                              [ 36%]
+deep/tests/test_deep.py::test_ok[30] PASSED                              [ 37%]
+deep/tests/test_deep.py::test_ok[31] PASSED                              [ 39%]
+deep/tests/test_deep.py::test_ok[32] PASSED                              [ 40%]
+deep/tests/test_deep.py::test_ok[33] PASSED                              [ 41%]
+deep/tests/test_deep.py::test_ok[34] PASSED                              [ 42%]
+deep/tests/test_deep.py::test_ok[35] PASSED                              [ 43%]
+deep/tests/test_deep.py::test_ok[36] PASSED                              [ 45%]
+deep/tests/test_deep.py::test_ok[37] PASSED                              [ 46%]
+deep/tests/test_deep.py::test_ok[38] PASSED                              [ 47%]
+deep/tests/test_deep.py::test_ok[39] PASSED                              [ 48%]
+deep/tests/test_deep.py::test_ok[40] PASSED                              [ 50%]
+deep/tests/test_deep.py::test_ok[41] PASSED                              [ 51%]
+deep/tests/test_deep.py::test_ok[42] PASSED                              [ 52%]
+deep/tests/test_deep.py::test_ok[43] PASSED                              [ 53%]
+deep/tests/test_deep.py::test_ok[44] PASSED                              [ 54%]
+deep/tests/test_deep.py::test_ok[45] PASSED                              [ 56%]
+deep/tests/test_deep.py::test_ok[46] PASSED                              [ 57%]
+deep/tests/test_deep.py::test_ok[47] PASSED                              [ 58%]
+deep/tests/test_deep.py::test_ok[48] PASSED                              [ 59%]
+deep/tests/test_deep.py::test_ok[49] PASSED                              [ 60%]
+deep/tests/test_deep.py::test_ok[50] PASSED                              [ 62%]
+deep/tests/test_deep.py::test_ok[51] PASSED                              [ 63%]
+deep/tests/test_deep.py::test_ok[52] PASSED                              [ 64%]
+deep/tests/test_deep.py::test_ok[53] PASSED                              [ 65%]
+deep/tests/test_deep.py::test_ok[54] PASSED                              [ 67%]
+deep/tests/test_deep.py::test_ok[55] PASSED                              [ 68%]
+deep/tests/test_deep.py::test_ok[56] PASSED                              [ 69%]
+deep/tests/test_deep.py::test_ok[57] PASSED                              [ 70%]
+deep/tests/test_deep.py::test_ok[58] PASSED                              [ 71%]
+deep/tests/test_deep.py::test_ok[59] PASSED                              [ 73%]
+deep/tests/test_deep.py::test_ok[60] PASSED                              [ 74%]
+deep/tests/test_deep.py::test_ok[61] PASSED                              [ 75%]
+deep/tests/test_deep.py::test_ok[62] PASSED                              [ 76%]
+deep/tests/test_deep.py::test_ok[63] PASSED                              [ 78%]
+deep/tests/test_deep.py::test_ok[64] PASSED                              [ 79%]
+deep/tests/test_deep.py::test_ok[65] PASSED                              [ 80%]
+deep/tests/test_deep.py::test_ok[66] PASSED                              [ 81%]
+deep/tests/test_deep.py::test_ok[67] PASSED                              [ 82%]
+deep/tests/test_deep.py::test_ok[68] PASSED                              [ 84%]
+deep/tests/test_deep.py::test_ok[69] PASSED                              [ 85%]
+deep/tests/test_deep.py::test_ok[70] PASSED                              [ 86%]
+deep/tests/test_deep.py::test_ok[71] PASSED                              [ 87%]
+deep/tests/test_deep.py::test_ok[72] PASSED                              [ 89%]
+deep/tests/test_deep.py::test_ok[73] PASSED                              [ 90%]
+deep/tests/test_deep.py::test_ok[74] PASSED                              [ 91%]
+deep/tests/test_deep.py::test_ok[75] PASSED                              [ 92%]
+deep/tests/test_deep.py::test_ok[76] PASSED                              [ 93%]
+deep/tests/test_deep.py::test_ok[77] PASSED                              [ 95%]
+deep/tests/test_deep.py::test_ok[78] PASSED                              [ 96%]
+deep/tests/test_deep.py::test_ok[79] PASSED                              [ 97%]
+deep/tests/test_deep.py::test_deep_failure FAILED                        [ 98%]
+deep/tests/test_deep.py::test_second_failure FAILED                      [100%]
+
+================================== FAILURES ===================================
+______________________________ test_deep_failure ______________________________
+
+    def test_deep_failure():
+>       f1()
+
+deep\tests\test_deep.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+deep\tests\test_deep.py:13: in f1
+    return f2()
+           ^^^^
+deep\tests\test_deep.py:10: in f2
+    return f3()
+           ^^^^
+deep\tests\test_deep.py:7: in f3
+    return f4()
+           ^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def f4():
+>       raise ValueError("boom: bad input 42")
+E       ValueError: boom: bad input 42
+
+deep\tests\test_deep.py:4: ValueError
+_____________________________ test_second_failure _____________________________
+
+    def test_second_failure():
+>       assert len("abcd") == 3
+E       AssertionError: assert 4 == 3
+E        +  where 4 = len('abcd')
+
+deep\tests\test_deep.py:23: AssertionError
+=========================== short test summary info ===========================
+FAILED deep/tests/test_deep.py::test_deep_failure - ValueError: boom: bad input 42
+FAILED deep/tests/test_deep.py::test_second_failure - AssertionError: assert 4 == 3
+ +  where 4 = len('abcd')
+======================== 2 failed, 80 passed in 0.09s =========================

@@ -62,36 +62,39 @@ Unknown statuses get ordinary diagnostic and context handling.
   A standalone ERROR still triggers filtering.
 
 These exclusions apply only to the decision to filter. Once triggered,
-the filter keeps two lines before and three
-after each diagnostic, and retains summary lines among the final three lines.
+the filter keeps pytest failure sections and bare Python tracebacks together,
+including blanks and repeated lines. For blocks longer than 40 lines it keeps
+the first and last 20 with a trim marker between them. Outside blocks it keeps
+two lines before and three after each standalone diagnostic, and retains
+summary lines among the final three lines.
 It removes passing and progress noise, collapses blank runs and consecutive
 duplicates, and keeps every diagnostic in order, including repeats.
 Above 80 retained lines it shows the first
-60 and last 20 separated by a marker. If that cut would hide a failure, or
+60 and last 20 separated by a marker. If that cut would hide a diagnostic
+or any part of a retained block, or
 if processing raises an exception, Hermes receives the original capture.
 The header counts body lines including any marker and excludes itself.
 
 ## Example from pytest
 
-In this verbose pytest example, 200 passing test IDs precede one failure.
-The 214-line capture includes a collection line and ends with the failure
-report. The filter keeps 12 body lines including the final summary.
+The verbose pytest failure capture contains 160 passing tests and two
+failures. The filtered output begins with this header.
 
-```text
-[log-lean] 214 lines -> 12 lines; full output kept by Hermes
-tests/test_demo.py::test_bad FAILED                                     [100%]
+~~~text
+[log-lean] 213 lines -> 38 lines; full output kept by Hermes
+~~~
 
-================================ FAILURES ================================
-________________________________ test_bad ________________________________
-    def test_bad():
->       assert value == 29
-E       assert 24 == 29
+The second failure retains both sides of the dictionary diff.
 
-tests/test_demo.py:12: AssertionError
-======================== short test summary info =========================
-FAILED tests/test_demo.py::test_bad - assert 24 == 29
-===================== 1 failed, 200 passed in 0.12s ======================
-```
+~~~text
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E         -     'a': 2,
+E         ?          ^
+E         +     'a': 1,
+E         ?          ^
+E           }
+~~~
 
 ## Disable
 
@@ -100,7 +103,10 @@ Move the installed `~/.hermes/plugins/log-lean/` directory outside
 
 ## Development and credits
 
-Run `pytest -q` and `python -m compileall .` from the checkout.
+Run `pytest -q`, `python -m pytest -q` and `python -m compileall .` from the checkout.
+
+`tests/fixtures/real/` holds verbatim captures of pytest, unittest and Python runs.
+Regenerate them with `python scripts/capture_fixtures.py` from the checkout.
 
 Inspired by the MIT-licensed `run-lean.mjs` command wrapper in
 [0xdierich/token-saver-hub](https://github.com/0xdierich/token-saver-hub).
