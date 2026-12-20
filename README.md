@@ -7,8 +7,9 @@ Hermes keeps the full capture separately. Requires Hermes 0.21+ and Python
 
 ## When the hook filters
 
-Before ANSI stripping or line splitting, captures larger than 512 KB are passed through untouched
-(524,288 UTF-8 bytes). The raw capture must contain at least 4,000 characters or 80 LF characters.
+Captures larger than 512 KB (524,288 UTF-8 bytes) or longer than 6,000 lines
+are passed through untouched. A final LF does not add an extra line.
+The raw capture must contain at least 4,000 characters or 80 LF characters.
 The hook leaves its own output alone. Before classification it strips all
 ANSI CSI sequences, including colors, cursor moves and erase commands, and
 single-line OSC sequences terminated by BEL or ESC followed by a backslash.
@@ -25,6 +26,7 @@ At least five lines must be noise. Recognised test output includes
 - pytest summary entries starting with XFAIL or xfail.
 - In passing Jest output, a `console.*` line and its indented continuation
   count as passing unless the block contains `●`, `Expected`, `Received` or `✕`.
+  A bare `Error:` inside `console.error` counts as noise for the failure gate.
 - unittest results with `... ok`, `... skipped` or `... expected failure`
   and optional descriptions or reasons. These include indented
   `test_name (module.Class) ... ok` and two-line results with a
@@ -82,9 +84,10 @@ followed by a tab, and a leading uppercase `OK`.
 
 Unittest blocks starting with `FAIL: ` or `ERROR: ` keep every message line,
 including blank lines and diffs, without the 40-line trim. The block ends
-before the next `====` or `----` divider or a summary starting with `Ran N test`,
-`Ran N tests`, `OK` or `FAILED (`. The opening dashed rule immediately before
-the traceback belongs to the block.
+at end of input or just before a full-width rule made entirely of at least
+20 equals signs or at least 20 hyphens. The rule ends the block only if the
+very next line starts with `FAIL: `, `ERROR: `, `Ran N test`, `Ran N tests`
+or the word `OK` or `FAILED`. The opening rule before a traceback stays in the block.
 
 Above 80 retained lines it shows the first 60 and last 20 separated by a
 marker. If that cut would hide a diagnostic, start on an indented line or

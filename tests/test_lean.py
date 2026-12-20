@@ -365,6 +365,17 @@ def test_unittest_messages(case, detail):
     assert out is not None and block + "\n" in out
 
 
+@pytest.mark.parametrize("message", [
+    "actual output:\nOK\nmore output",
+    "diff:\n==== changed text\nremaining diff",
+    "expected:\nfirst\n----------------\nlast",
+])
+def test_unittest_message_boundaries(message):
+    block = f"FAIL: test_output\nAssertionError: mismatch\n{message}\n"
+    raw = "ok 1\n" * 80 + block + "-" * 20 + "\nRan 1 test in 0.01s\n"
+    assert block in lean.lean(raw)
+
+
 def test_unittest_block_limits():
     prefix = "ok 1\n" * 80
     body = "ERROR: test_x\n" + "detail\n" * 48 + "^\n"
@@ -393,6 +404,21 @@ def test_capture_byte_limit():
     raw += "x" * (512 * 1024 - len(raw.encode()))
     assert lean.lean(raw) is not None
     assert lean.lean(raw + "x") is None
+
+
+@pytest.mark.parametrize("ending", ["", "\n"])
+def test_capture_line_limit(ending):
+    raw = "ok 1\n" * 5999 + "ERROR" + ending
+    assert lean.lean(raw) is not None
+    assert lean.lean("ok 1\n" + raw) is None
+
+
+def test_many_short_lines_time():
+    raw = ("ok " + "1" * 22 + "\n") * 20_164 + "ERROR: " + "x" * 16 + "\n"
+    assert len(raw) == 512 * 1024
+    start = perf_counter()
+    assert lean.lean(raw) is None
+    assert perf_counter() - start < 0.05
 
 
 def test_large_capture_time():

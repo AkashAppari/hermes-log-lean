@@ -4,6 +4,7 @@ import re
 from enum import Enum, auto
 
 _MAX_BYTES = 512 * 1024
+_MAX_LINES = 6000
 _ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b\n]*(?:\x07|\x1b\\))")
 _FAILURE = re.compile(
     r'^\s*(?:E |>(?!>)|File "[^"]+", line \d+|StopIteration\b|'
@@ -100,7 +101,8 @@ def _continuation(line):
 
 
 _UNIT_START = ("FAIL: ", "ERROR: ")
-_UNIT_END = re.compile(r"^(?:====|----|Ran \d+ tests?|OK|FAILED \()")
+_UNIT_RULE = re.compile(r"-{20,}|={20,}")
+_UNIT_VERDICT = re.compile(r"^(?:Ran \d+ tests?|(?:OK|FAILED)\b)")
 
 
 def _blocks(lines):
@@ -113,11 +115,11 @@ def _blocks(lines):
             while i < len(lines) and not (_HEADER.match(lines[i]) or _banner(lines[i])):
                 i += 1
         elif lines[start].startswith(_UNIT_START):
-            # TextTestRunner puts an opening rule directly before the traceback.
-            if (i + 1 < len(lines) and _RULE.fullmatch(lines[i])
-                    and lines[i].startswith("----") and lines[i + 1].strip() == _TRACE):
-                i += 1
-            while i < len(lines) and not _UNIT_END.match(lines[i]):
+            while i < len(lines):
+                if i + 1 < len(lines) and _UNIT_RULE.fullmatch(lines[i]):
+                    following = lines[i + 1]
+                    if following.startswith(_UNIT_START) or _UNIT_VERDICT.match(following):
+                        break
                 i += 1
         elif lines[start].strip() == _TRACE:
             while i < len(lines):
@@ -253,11 +255,14 @@ def lean(text: str) -> str | None:
     try:
         if len(text) > _MAX_BYTES or len(text.encode()) > _MAX_BYTES:
             return None
+        newlines = text.count("\n")
+        if newlines + int(not text.endswith("\n")) > _MAX_LINES:
+            return None
         if any(len(line) > 4096 or len(line.encode()) > 4096 for line in text.split("\n")):
             return None
         if text.startswith("[log-lean]"):
             return text
-        if len(text) < 4000 and text.count("\n") < 80:
+        if len(text) < 4000 and newlines < 80:
             return None
         lines = strip_ansi(text).split("\n")
         if lines[-1] == "":
