@@ -13,22 +13,31 @@ ANSI CSI sequences, including colors, cursor moves and erase commands, and
 single-line OSC sequences terminated by BEL or ESC followed by a backslash.
 It splits only on LF and requires at least six lines.
 
-At least five lines must be noise. These include lines starting with numbered
-TAP `ok`, `PASS`, ✓ or √, dot-only lines, numeric progress counters
+At least five lines must be noise. Recognised test output includes
+
+- pytest lines ending in `PASSED`, `SKIPPED` or `XFAIL`, optionally followed
+  by a parenthesised reason and a percentage such as `[ 42%]`. The test
+  name and percentage are both optional. `XPASS` does not count.
+- unittest and cargo lines ending in `... ok`.
+- Go lines starting with `=== RUN` or `--- PASS:`.
+- Lines starting with numbered TAP `ok`, the word `PASS`, ✓ or √.
+
+Other noise includes dot-only lines, numeric progress counters
 like [2/5], spinner-only or percentage-only lines, and lines starting in
 column one with npm WARN, npm http, Downloading, Collecting, Installing
 collected or Resolving dependencies. Blank lines and ordinary compiler
 chatter do not count. A diagnostic takes precedence over noise.
+Diagnostics include `FAILED`, `ERROR` and Jest headings starting with
+`●` followed by whitespace.
 
 At least one diagnostic must remain after ignoring zero counts
 (failure: 0, failures: 0 and 0 ERROR) and these passing formats.
 
 - Lines beginning with PASS, ✓, ✔, √ or the TAP word ok with an optional
   number and optional dash, and Go lines beginning with --- PASS: or === RUN.
-- pytest node IDs containing :: and ending in PASSED with an optional
-  bracketed percentage, even with parameters like [ERROR]. Other lines
-  ending in PASSED or SUCCESS qualify only without standalone FAIL, FAILED
-  or ERROR tokens.
+- The pytest statuses above on node IDs containing ::, even with parameters
+  like [ERROR]. Without ::, these statuses and lines ending in SUCCESS qualify
+  only without standalone FAIL, FAILED or ERROR tokens.
 - Verbose unittest results ending in ... ok and indented test_ names
   followed by an error class ending in Error and an optional ok.
 - ERROR after a timestamp (HH:MM:SS with optional ISO date, fractional

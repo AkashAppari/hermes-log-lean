@@ -8,15 +8,17 @@ _FAILURE = re.compile(
     r"\b(?:FAIL|FAILED|ERROR)\b|AssertionError|Expected:|Received:|"
     r"Traceback \(most recent call last\)|panicked at|\bfatal:|Unhandled|"
     r"TypeError|ReferenceError|SyntaxError|RangeError|error TS\d+|error\[E\d+\]|"
-    r"✗|✕|\bnot ok \d+|npm ERR!|BUILD FAILED|Compilation error|^\s*E\s+assert|"
+    r"✗|✕|^\s*●\s+|\bnot ok \d+|npm ERR!|BUILD FAILED|Compilation error|^\s*E\s+assert|"
     r"FAILED \(failures=|FAILED tests/|\bfailures?:\s*\d+|(?i:^\s*(error|err)\b)"
 )
 _ZERO_COUNT = re.compile(r"\bfailures?:\s*0\b|\b0\s+ERROR\b")
+_PYTEST_STATUS = r"(?<!\S)(?:PASSED|SKIPPED|XFAIL)(?:\s+\(.*\))?(?:\s+\[\s*\d+%\])?\s*$"
 _PASS_SHAPED = re.compile(
     r"^\s*(?:ok\b|PASS|✓|✔|√|--- PASS:|=== RUN\s)|"
     r"^\s+test_\w+\s+\w+Error(?:\s+ok)?\s*$|"
-    r"^.*\.\.\. ok\s*$|^(?=.*::).*\bPASSED(?:\s+\[\s*\d+%\])?\s*$|"
-    r"^(?!.*\b(?:FAIL|FAILED|ERROR)\b).*\b(?:PASSED|SUCCESS)\b\s*$"
+    r"^.*\.\.\. ok\s*$|"
+    rf"^(?:(?=.*::)|(?!.*\b(?:FAIL|FAILED|ERROR)\b)).*{_PYTEST_STATUS}|"
+    r"^(?!.*\b(?:FAIL|FAILED|ERROR)\b).*\bSUCCESS\s*$"
 )
 _LOG_ERROR = re.compile(
     r"^\s*(?:\d{4}-\d\d-\d\d[ T])?\d\d:\d\d:\d\d(?:[.,]\d+)?Z?\s+\[?ERROR\b"
@@ -25,7 +27,9 @@ _LOG_ERROR = re.compile(
 )
 _LOG_FAILURE = re.compile(r"fail|assert|error:|exception|traceback", re.I)
 _NOISE = re.compile(
-    r"^\s*(?:ok \d+|✓|√|PASS|\.+\s*$|\[\d+/\d+\]|(?:[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]+|\d+%)\s*$)"
+    r"^\s*(?:ok \d+|✓|√|PASS\b|\.+\s*$|\[\d+/\d+\]|(?:[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]+|\d+%)\s*$)"
+    rf"|{_PYTEST_STATUS}"
+    r"|\.\.\. ok\s*$|^\s*(?:=== RUN\s+|--- PASS:)"
     r"|^(?:npm WARN|npm http|Downloading |Collecting |Installing collected|Resolving dependencies)"
 )
 _SUMMARY = re.compile(r"passed|failed|error|exit code|BUILD FAILED|npm ERR!|real\t", re.I)
@@ -47,7 +51,7 @@ def classify(line: str) -> Kind:
         return Kind.BLANK
     if _FAILURE.search(line):
         return Kind.FAILURE
-    return Kind.NOISE if _NOISE.match(line) else Kind.OTHER
+    return Kind.NOISE if _NOISE.search(line) else Kind.OTHER
 
 
 def select(lines: list[str], kinds: list[Kind]) -> list[str]:

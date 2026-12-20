@@ -1,6 +1,7 @@
 from importlib import import_module
 from pathlib import Path
 from random import Random
+from time import perf_counter
 from unittest.mock import Mock
 
 import pytest
@@ -24,6 +25,65 @@ def test_noisy_runs(noise, failure, summary):
     ]
     assert result.endswith("\n")
     assert lean.lean(result) == result
+
+
+@pytest.mark.parametrize("line", [
+    "PASSED", "test_ok[0] PASSED    [  0%]  ", "tests/test_demo.py::test_ok[0] PASSED",
+    "tests/test_x.py::test_skip SKIPPED (reason)    [ 42%]",
+    "tests/test_x.py::test_known XFAIL    [ 55%]", "test_known XFAIL (reason)",
+])
+def test_pytest_noise(line):
+    assert lean.classify(line) is lean.Kind.NOISE
+
+
+@pytest.mark.parametrize("status", ["FAILED", "ERROR", "XPASS", "PASSED extra"])
+def test_pytest_non_noise(status):
+    assert lean.classify(f"tests/test_x.py::test_bad {status} [100%]") is not lean.Kind.NOISE
+
+
+def test_verbose_pytest_failure():
+    passes = [f"{f'tests/test_demo.py::test_ok[{i}] PASSED':72} [{i // 2:3}%]"
+              for i in range(200)]
+    failure = """tests/test_demo.py::test_bad FAILED                                     [100%]
+
+================================ FAILURES ================================
+________________________________ test_bad ________________________________
+
+    def test_bad():
+>       assert value == 29
+E       assert 24 == 29
+
+tests/test_demo.py:12: AssertionError
+======================== short test summary info =========================
+FAILED tests/test_demo.py::test_bad - assert 24 == 29
+===================== 1 failed, 200 passed in 0.12s ======================"""
+    raw = "\n".join(["collected 201 items", *passes, failure])
+    kinds = [lean.classify(line) for line in raw.splitlines()]
+    assert kinds.count(lean.Kind.NOISE) == 200
+    assert kinds.count(lean.Kind.FAILURE) == 4
+    start = perf_counter()
+    result = lean.lean(raw)
+    assert perf_counter() - start < 0.05
+    assert isinstance(result, str)
+    assert "E       assert 24 == 29" in result.splitlines()
+    assert "FAILED tests/test_demo.py::test_bad" in result
+    assert "PASSED" not in result
+    assert lean.lean("\n".join(["context"] * 80 + passes[:4] + [failure])) is None
+
+
+@pytest.mark.parametrize("noise, block", [
+    ("test_ok (tests.test_x.T.test_ok) ... ok",
+     "FAIL: test_bad (tests.test_x.T.test_bad)\nTraceback (most recent call last):\n"
+     "  in test_bad\nAssertionError: 24 != 29"),
+    ("=== RUN   TestOk{i}\n--- PASS: TestOk{i} (0.00s)",
+     "--- FAIL: TestBad (0.00s)\n    Error Trace: x_test.go:12\n    expected 29"),
+    ("test tests::ok_{i} ... ok",
+     "---- tests::bad stdout ----\nthread 'tests::bad' panicked at src/lib.rs:12"),
+    ("  ✓ renders item {i} (3 ms)", "  ● renders header › fails\n    missing heading"),
+], ids=["unittest", "go", "cargo", "jest"])
+def test_verbose_runners(noise, block):
+    raw = "".join(noise.format(i=i) + "\n" for i in range(80)) + block
+    assert lean.lean(raw).splitlines()[1:] == block.splitlines()
 
 
 def test_rust_context():
@@ -104,7 +164,9 @@ def test_osc_cannot_consume_following_lines():
 def test_failure_order_and_multiplicity():
     rng = Random(731)
     choices = ["ERROR a", "FAILED b", "fatal: missing", "PASS TypeError",
-               "ok 1", "50%", "PASS suite", "", "  ", "context", "exit code 1"]
+               "ok 1", "50%", "PASS suite", "", "  ", "context", "exit code 1",
+               "test_ok PASSED [ 42%]", "test_bad FAILED [100%]", "● fails",
+               "test_known XFAIL", "test_skip SKIPPED (reason)", "ERROR ... ok"]
     wrappers = [
         ("", ""),
         ("\x1b[31m", "\x1b[0m"),
@@ -156,6 +218,9 @@ def test_blanks_do_not_count_as_noise():
 @pytest.mark.parametrize("summary", [
     "tests/test_x.py::test_rejects_TypeError PASSED                    [ 50%]",
     "tests/test_log.py::test_level[ERROR] PASSED",
+    "test_rejects_TypeError PASSED [ 42%]",
+    "tests/test_log.py::test_level[ERROR] SKIPPED (reason) [ 42%]",
+    "test_rejects_TypeError XFAIL",
     "✔ rejects TypeError (0.4ms)",
     "ok 81 rejects TypeError",
     "ok - rejects TypeError",
