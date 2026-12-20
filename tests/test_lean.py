@@ -1,6 +1,7 @@
 from importlib import import_module
 from pathlib import Path
 from random import Random
+from time import perf_counter
 from unittest.mock import Mock
 
 import pytest
@@ -51,6 +52,14 @@ def test_status_in_failure_context(line):
 
 
 @pytest.mark.parametrize("passing, status, summary", [
+    ("✓ ok_12 (2 ms)", "✓ rejects TypeError (3 ms)", "Tests: 1 failed? no"),
+    ("test_ok_{i} (m.T.test_ok_{i}) ... ok", "test_s (m.T.test_s) ... skipped 'TypeError path'",
+     "OK (skipped=1)"),
+    ("test_ok_{i} (m.T) ... ok", "test_s (m.T)\n Doctest: rejects TypeError: ... ok\n"
+     "  test_name (module.Class) ... ok assert TypeError", "OK"),
+    ("--- PASS: TestOk{i}", "=== SKIP TestTypeError\n--- SKIP: TestTypeError (0.00s)", "PASS"),
+    ("test tests::ok_{i} ... ok", "test tests::TypeError ... ignored\n"
+     "test tests::TypeError ... bench: 1,234 ns/iter", "test result: ok"),
     ("--- PASS: TestOk{i} (0.00s)", "=== PAUSE TestRejectsTypeError\n"
      "=== CONT  TestRejectsTypeError\n=== NAME  TestRejectsTypeError", "PASS"),
     ("test_ok{i} (m.T.test_ok{i}) ... ok", "test_s (m.T.test_s) ... skipped 'covers FAIL path'",
@@ -63,10 +72,31 @@ def test_verbose_passing_run(passing, status, summary):
     assert lean.lean("\n".join([*passes, status, summary])) is None
 
 
+@pytest.mark.parametrize("line", [
+    "test_s (m.T)", " Doctest: example ... ok", "  test_name (module.Class) ... ok description",
+    "=== SKIP TestX", "--- SKIP: TestX (0.00s)", "test tests::x ... ignored",
+    "test tests::x ... bench: 1,234 ns/iter",
+])
+def test_runner_noise(line):
+    assert lean.classify(line) is lean.Kind.NOISE
+
+
+@pytest.mark.parametrize("size", [200_000, 500_000])
+def test_long_node_id(size):
+    line = ("a::" * (size // 3 + 1))[:size]
+    start = perf_counter()
+    assert lean.classify(line) is lean.Kind.OTHER
+    assert lean.lean("ok 1\n" * 80 + line) is None
+    assert perf_counter() - start < 1.0
+
+
 @pytest.mark.parametrize("detail", ["assert", "panic", "Error Trace", "Traceback", "TypeError:"])
 def test_status_with_failure_detail(detail):
-    line = f"=== NAME  TestTypeError {detail}"
-    assert lean.lean("ok 1\n" * 80 + line).splitlines()[1:] == [line]
+    prefix = "ok 1\n" * 80
+    assert lean.lean(prefix + f"=== NAME  TestTypeError {detail}") is None
+    for line in (f"PASS TypeError {detail}", f"ok 81 TypeError {detail}",
+                 f"TypeError {detail} SUCCESS"):
+        assert lean.lean(prefix + line).splitlines()[1:] == [line]
 
 
 def test_verbose_pytest_failure():

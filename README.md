@@ -15,13 +15,20 @@ It splits only on LF and requires at least six lines.
 
 At least five lines must be noise. Recognised test output includes
 
-- pytest node IDs containing :: or bare test_ names with optional bracketed
-  parameters, followed by PASSED, SKIPPED or XFAIL. A parenthesised reason
+- pytest node IDs containing `::` must start in column 0. Each component
+  allows up to 200 characters excluding whitespace and colons. Bare
+  `test_` names may be indented and have bracketed parameters.
+  Both forms require PASSED, SKIPPED or XFAIL. A parenthesised reason
   and a percentage such as [ 42%] are optional.
-- unittest results like test_name (module.Class.test_name) ... ok and
-  Cargo results like test module::name ... ok.
-- Go lines starting with === RUN, === PAUSE, === CONT, === NAME or --- PASS:.
-- Lines starting with numbered TAP `ok`, the word `PASS`, ✓ or √.
+- unittest results with `... ok`, `... skipped` or `... expected failure`
+  and optional descriptions or reasons. These include indented
+  `test_name (module.Class) ... ok` and two-line results with a
+  `test_name (module.Class)` header and a `Doctest:` result line.
+- Cargo results like `test module::name ... ok`, including `ignored`
+  and benchmark results such as `bench: 1,234 ns/iter`.
+- Go lines starting with === RUN, === PAUSE, === CONT, === NAME, === SKIP,
+  --- PASS: or --- SKIP:.
+- Lines starting with numbered TAP `ok`, the word `PASS`, ✓, ✔ or √.
 
 Other noise includes dot-only lines, numeric progress counters
 like [2/5], spinner-only or percentage-only lines, and lines starting in
@@ -39,16 +46,15 @@ a traceback source line starting with >, a pytest diff starting with E
 and a Go diagnostic ending in got PASSED are not passing statuses.
 Unknown statuses get ordinary diagnostic and context handling.
 
-The gate ignores the whole runner line, including error names in test IDs
-and FAIL in skip reasons, unless it contains a diagnostic with an explicit
-failure detail (assert, panic, Error Trace, Traceback or the substring `rror:`).
-
-- The runner formats above qualify, as do pytest XPASS and unittest
-  ... skipped and ... expected failure. These three extra statuses do
-  not count toward the noise minimum. FAILED and ERROR remain diagnostics.
-- Other passing formats include lines starting with ✓, ✔ or √, PASS or the TAP word ok, indented test_ names
-  followed by an error class ending in Error and an optional ok, and lines
-  ending in SUCCESS without standalone FAIL, FAILED or ERROR tokens.
+- The gate always ignores runner passes and checkmark lines, even when
+  test names or reasons contain failure details. This also covers pytest
+  XPASS, node IDs followed by an error class and PASSED, and indented
+  `test_` names followed by an error class ending in Error and optional ok.
+  These extra forms do not count toward the noise minimum.
+- Only lines starting with `PASS` or TAP `ok` and lines ending in `SUCCESS`
+  (without standalone FAIL, FAILED or ERROR) allow an override. A diagnostic
+  on such a line can open the gate if it also contains `assert`, `panic`,
+  `Error Trace`, `Traceback` or the substring `rror:`.
 - ERROR after a timestamp (HH:MM:SS with optional ISO date, fractional
   seconds and Z), after DEBUG, INFO, WARN or WARNING (optionally bracketed),
   or as a leading [ERROR] tag. These are ignored only when the line contains
