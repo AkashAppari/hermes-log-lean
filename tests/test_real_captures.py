@@ -1,9 +1,11 @@
 """Regression checks using independent parsing of the captured pytest reports."""
 import re
+from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
 
-import lean
+plugin = import_module(Path(__file__).resolve().parents[1].name)
+lean = import_module(f"{plugin.__name__}.lean")
 
 REAL = Path(__file__).parent / "fixtures" / "real"
 MARKER = "[... trimmed by log-lean ...]"
