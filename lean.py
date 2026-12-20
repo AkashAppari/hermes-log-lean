@@ -12,12 +12,20 @@ _FAILURE = re.compile(
     r"FAILED \(failures=|FAILED tests/|\bfailures?:\s*\d+|(?i:^\s*(error|err)\b)"
 )
 _ZERO_COUNT = re.compile(r"\bfailures?:\s*0\b|\b0\s+ERROR\b")
-_PYTEST_STATUS = r"(?<!\S)(?:PASSED|SKIPPED|XFAIL)(?:\s+\(.*\))?(?:\s+\[\s*\d+%\])?\s*$"
+_PYTEST_ID = r"^(?!>|E\s)(?:\S+::\S+|\s*test_\w+(?:\[.*\])?)\s+"
+_PYTEST_SUFFIX = r"(?:\s+\(.*\))?(?:\s+\[\s*\d+%\])?\s*$"
+_PYTEST_STATUS = _PYTEST_ID + r"(?:PASSED|SKIPPED|XFAIL)" + _PYTEST_SUFFIX
+_UNITTEST = r"^(?!>|E\s)\S+ \(\S+\) \.\.\. "
+_CARGO_OK = r"^test \S+ \.\.\. ok\s*$"
+_GO_STATUS = r"^\s*(?:=== (?:RUN|PAUSE|CONT|NAME)\s+|--- PASS:)"
+_FAILURE_DETAIL = re.compile(r"\bassert\b|\bpanic\b|Error Trace|Traceback|rror:")
 _PASS_SHAPED = re.compile(
-    r"^\s*(?:ok\b|PASS|✓|✔|√|--- PASS:|=== RUN\s)|"
+    r"^\s*(?:ok\b|PASS\b|✓|✔|√)|"
     r"^\s+test_\w+\s+\w+Error(?:\s+ok)?\s*$|"
-    r"^.*\.\.\. ok\s*$|"
-    rf"^(?:(?=.*::)|(?!.*\b(?:FAIL|FAILED|ERROR)\b)).*{_PYTEST_STATUS}|"
+    rf"{_GO_STATUS}|{_CARGO_OK}|"
+    rf"{_UNITTEST}(?:ok\s*$|skipped\b|expected failure\b)|"
+    rf"{_PYTEST_STATUS}|{_PYTEST_ID}XPASS{_PYTEST_SUFFIX}|"
+    rf"^(?!>)\S+::\S+\s+\w+Error\s+PASSED{_PYTEST_SUFFIX}|"
     r"^(?!.*\b(?:FAIL|FAILED|ERROR)\b).*\bSUCCESS\s*$"
 )
 _LOG_ERROR = re.compile(
@@ -29,7 +37,7 @@ _LOG_FAILURE = re.compile(r"fail|assert|error:|exception|traceback", re.I)
 _NOISE = re.compile(
     r"^\s*(?:ok \d+|✓|√|PASS\b|\.+\s*$|\[\d+/\d+\]|(?:[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]+|\d+%)\s*$)"
     rf"|{_PYTEST_STATUS}"
-    r"|\.\.\. ok\s*$|^\s*(?:=== RUN\s+|--- PASS:)"
+    rf"|{_UNITTEST}ok\s*$|{_CARGO_OK}|{_GO_STATUS}"
     r"|^(?:npm WARN|npm http|Downloading |Collecting |Installing collected|Resolving dependencies)"
 )
 _SUMMARY = re.compile(r"passed|failed|error|exit code|BUILD FAILED|npm ERR!|real\t", re.I)
@@ -51,7 +59,7 @@ def classify(line: str) -> Kind:
         return Kind.BLANK
     if _FAILURE.search(line):
         return Kind.FAILURE
-    return Kind.NOISE if _NOISE.search(line) else Kind.OTHER
+    return Kind.NOISE if _NOISE.match(line) else Kind.OTHER
 
 
 def select(lines: list[str], kinds: list[Kind]) -> list[str]:
@@ -106,7 +114,8 @@ def lean(text: str) -> str | None:
         if kinds.count(Kind.NOISE) < 5:
             return None
         if not any(
-            kind is Kind.FAILURE and not _PASS_SHAPED.match(line)
+            kind is Kind.FAILURE
+            and (not _PASS_SHAPED.match(line) or _FAILURE_DETAIL.search(line))
             and (not _LOG_ERROR.match(line) or _LOG_FAILURE.search(line))
             and _FAILURE.search(_ZERO_COUNT.sub(" ", line))
             for line, kind in zip(lines, kinds, strict=True)

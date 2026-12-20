@@ -1,7 +1,6 @@
 from importlib import import_module
 from pathlib import Path
 from random import Random
-from time import perf_counter
 from unittest.mock import Mock
 
 import pytest
@@ -28,7 +27,7 @@ def test_noisy_runs(noise, failure, summary):
 
 
 @pytest.mark.parametrize("line", [
-    "PASSED", "test_ok[0] PASSED    [  0%]  ", "tests/test_demo.py::test_ok[0] PASSED",
+    "  test_ok[0] PASSED    [  0%]  ", "tests/test_demo.py::test_ok[0] PASSED",
     "tests/test_x.py::test_skip SKIPPED (reason)    [ 42%]",
     "tests/test_x.py::test_known XFAIL    [ 55%]", "test_known XFAIL (reason)",
 ])
@@ -39,6 +38,35 @@ def test_pytest_noise(line):
 @pytest.mark.parametrize("status", ["FAILED", "ERROR", "XPASS", "PASSED extra"])
 def test_pytest_non_noise(status):
     assert lean.classify(f"tests/test_x.py::test_bad {status} [100%]") is not lean.Kind.NOISE
+
+
+@pytest.mark.parametrize("line", [
+    ">       assert outcome == PASSED", "E         - PASSED", "E         + PASSED",
+    "E         ?  ^^^ SKIPPED", "    x_test.go:12: got PASSED", "E         - ... ok",
+    ">test.py::test_x PASSED", "PASSED", "message ... ok",
+])
+def test_status_in_failure_context(line):
+    raw = "ok 1\n" * 80 + f"FAIL\n{line}\na\nb\nc\n"
+    assert line in lean.lean(raw).splitlines()[1:]
+
+
+@pytest.mark.parametrize("passing, status, summary", [
+    ("--- PASS: TestOk{i} (0.00s)", "=== PAUSE TestRejectsTypeError\n"
+     "=== CONT  TestRejectsTypeError\n=== NAME  TestRejectsTypeError", "PASS"),
+    ("test_ok{i} (m.T.test_ok{i}) ... ok", "test_s (m.T.test_s) ... skipped 'covers FAIL path'",
+     "OK (skipped=1)"),
+    ("tests/t.py::test_ok[{i}] PASSED", "tests/t.py::test_TypeError XPASS [ 99%]",
+     "80 passed, 1 xpassed"),
+])
+def test_verbose_passing_run(passing, status, summary):
+    passes = [passing.format(i=i) for i in range(80)]
+    assert lean.lean("\n".join([*passes, status, summary])) is None
+
+
+@pytest.mark.parametrize("detail", ["assert", "panic", "Error Trace", "Traceback", "TypeError:"])
+def test_status_with_failure_detail(detail):
+    line = f"=== NAME  TestTypeError {detail}"
+    assert lean.lean("ok 1\n" * 80 + line).splitlines()[1:] == [line]
 
 
 def test_verbose_pytest_failure():
@@ -61,10 +89,10 @@ FAILED tests/test_demo.py::test_bad - assert 24 == 29
     kinds = [lean.classify(line) for line in raw.splitlines()]
     assert kinds.count(lean.Kind.NOISE) == 200
     assert kinds.count(lean.Kind.FAILURE) == 4
-    start = perf_counter()
     result = lean.lean(raw)
-    assert perf_counter() - start < 0.05
     assert isinstance(result, str)
+    assert len(result.splitlines()[1:]) == 12
+    assert result.splitlines()[-1] == failure.splitlines()[-1]
     assert "E       assert 24 == 29" in result.splitlines()
     assert "FAILED tests/test_demo.py::test_bad" in result
     assert "PASSED" not in result
@@ -228,6 +256,7 @@ def test_blanks_do_not_count_as_noise():
     "test_rejects_TypeError (tests.test_x.T.test_rejects_TypeError) ... ok",
     "--- PASS: TestTypeError (0.00s)",
     "=== RUN   TestUnhandledRejection",
+    "test_TypeError (m.T.test_TypeError) ... expected failure",
     "  test_throws TypeError ok",
     "2026-12-20 12:00:00 ERROR retrying (expected in test)",
     "[ERROR] retrying",

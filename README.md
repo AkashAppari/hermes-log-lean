@@ -15,11 +15,12 @@ It splits only on LF and requires at least six lines.
 
 At least five lines must be noise. Recognised test output includes
 
-- pytest lines ending in `PASSED`, `SKIPPED` or `XFAIL`, optionally followed
-  by a parenthesised reason and a percentage such as `[ 42%]`. The test
-  name and percentage are both optional. `XPASS` does not count.
-- unittest and cargo lines ending in `... ok`.
-- Go lines starting with `=== RUN` or `--- PASS:`.
+- pytest node IDs containing :: or bare test_ names with optional bracketed
+  parameters, followed by PASSED, SKIPPED or XFAIL. A parenthesised reason
+  and a percentage such as [ 42%] are optional.
+- unittest results like test_name (module.Class.test_name) ... ok and
+  Cargo results like test module::name ... ok.
+- Go lines starting with === RUN, === PAUSE, === CONT, === NAME or --- PASS:.
 - Lines starting with numbered TAP `ok`, the word `PASS`, ✓ or √.
 
 Other noise includes dot-only lines, numeric progress counters
@@ -33,13 +34,21 @@ Diagnostics include `FAILED`, `ERROR` and Jest headings starting with
 At least one diagnostic must remain after ignoring zero counts
 (failure: 0, failures: 0 and 0 ERROR) and these passing formats.
 
-- Lines beginning with PASS, ✓, ✔, √ or the TAP word ok with an optional
-  number and optional dash, and Go lines beginning with --- PASS: or === RUN.
-- The pytest statuses above on node IDs containing ::, even with parameters
-  like [ERROR]. Without ::, these statuses and lines ending in SUCCESS qualify
-  only without standalone FAIL, FAILED or ERROR tokens.
-- Verbose unittest results ending in ... ok and indented test_ names
-  followed by an error class ending in Error and an optional ok.
+Status words count only in their runner's line format. A bare PASSED,
+a traceback source line starting with >, a pytest diff starting with E
+and a Go diagnostic ending in got PASSED are not passing statuses.
+Unknown statuses get ordinary diagnostic and context handling.
+
+The gate ignores the whole runner line, including error names in test IDs
+and FAIL in skip reasons, unless it contains a diagnostic with an explicit
+failure detail (assert, panic, Error Trace, Traceback or the substring `rror:`).
+
+- The runner formats above qualify, as do pytest XPASS and unittest
+  ... skipped and ... expected failure. These three extra statuses do
+  not count toward the noise minimum. FAILED and ERROR remain diagnostics.
+- Other passing formats include lines starting with ✓, ✔ or √, PASS or the TAP word ok, indented test_ names
+  followed by an error class ending in Error and an optional ok, and lines
+  ending in SUCCESS without standalone FAIL, FAILED or ERROR tokens.
 - ERROR after a timestamp (HH:MM:SS with optional ISO date, fractional
   seconds and Z), after DEBUG, INFO, WARN or WARNING (optionally bracketed),
   or as a leading [ERROR] tag. These are ignored only when the line contains
@@ -58,31 +67,24 @@ The header counts body lines including any marker and excludes itself.
 
 ## Example from pytest
 
-A local `pytest -q -s --color=no` run checked 101 values. Each case printed
-a status line. The 218-line capture began like this (excerpt).
+In this verbose pytest example, 200 passing test IDs precede one failure.
+The 214-line capture includes a collection line and ends with the failure
+report. The filter keeps 12 body lines including the final summary.
 
 ```text
+[log-lean] 214 lines -> 12 lines; full output kept by Hermes
+tests/test_demo.py::test_bad FAILED                                     [100%]
 
-ok 0 - checking round trip
-.
-ok 1 - checking round trip
-.
-ok 2 - checking round trip
-.
-```
+================================ FAILURES ================================
+________________________________ test_bad ________________________________
+    def test_bad():
+>       assert value == 29
+E       assert 24 == 29
 
-The complete filtered result was eight lines plus the header.
-
-```text
-[log-lean] 218 lines -> 8 lines; full output kept by Hermes
-        print(f"\nok {value} - checking round trip")
->       assert value % 100 == value
-E       assert (100 % 100) == 100
-
-test_demo_local.py:6: AssertionError
-=========================== short test summary info ===========================
-FAILED test_demo_local.py::test_round_trip[100] - assert (100 % 100) == 100
-1 failed, 100 passed in 0.09s
+tests/test_demo.py:12: AssertionError
+======================== short test summary info =========================
+FAILED tests/test_demo.py::test_bad - assert 24 == 29
+===================== 1 failed, 200 passed in 0.12s ======================
 ```
 
 ## Disable
