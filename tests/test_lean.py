@@ -347,3 +347,56 @@ def test_byte_limit_and_summary():
     prefix = "ok 1\n" * 80 + "ERROR\n"
     assert lean.lean(prefix + "x" * 4096 + "\nOK").endswith("\nOK")
     assert lean.lean(prefix + "\u00e9" * 2049) is None
+
+
+@pytest.mark.parametrize("case, detail", [
+    ("bad", "math is broken"),
+    ("list", "First differing element 1:"),
+    ("dict", "+ {'count': 21}"),
+    ("string", "+     right"),
+])
+def test_unittest_messages(case, detail):
+    raw = (Path(__file__).parent / "fixtures/real/unittest_v_fail.txt").read_text()
+    start = raw.index(f"FAIL: test_{case} ")
+    block = raw[start:].split("\n====", 1)[0]
+    block = block.split("\n" + "-" * 70 + "\nRan", 1)[0]
+    assert detail in block
+    out = lean.lean("ok 1\n" * 80 + raw)
+    assert out is not None and block + "\n" in out
+
+
+def test_unittest_block_limits():
+    prefix = "ok 1\n" * 80
+    body = "ERROR: test_x\n" + "detail\n" * 48 + "^\n"
+    assert lean.lean(prefix + body).splitlines()[1:] == body.splitlines()
+    assert lean.lean(prefix + body + "detail\n" * 40) is None
+
+
+def test_expected_failure_docstring():
+    raw = "test_x (m.T.test_x)\nTypeError: invalid input ... expected failure\n" * 80
+    assert lean.lean(raw + "Ran 80 tests in 0.01s\n\nOK (expected failures=80)\n") is None
+
+
+@pytest.mark.parametrize("method", ["log", "warn", "error"])
+def test_verbose_jest_console(method):
+    raw = "PASS suite.test.js\n" + "  ✓ works\n" * 80 + f"  console.{method}\n    TypeError: handled\n"
+    summary = "Test Suites: 1 passed, 1 total\nTests: 80 passed, 80 total\n"
+    assert lean.lean(raw + summary) is None
+    for marker in ("●", "Expected", "Received", "✕"):
+        for text in (raw, raw.replace("\n    TypeError", " TypeError")):
+            assert lean.lean(text + f"    {marker} mismatch\n" + summary) is not None
+
+
+def test_capture_byte_limit():
+    raw = "ok 1\n" * 80 + "ERROR\n"
+    raw += ("é" * 1023 + "\n") * 255
+    raw += "x" * (512 * 1024 - len(raw.encode()))
+    assert lean.lean(raw) is not None
+    assert lean.lean(raw + "x") is None
+
+
+def test_large_capture_time():
+    raw = "ok 1234\n" * (1024 * 1024 // 8)
+    start = perf_counter()
+    assert lean.lean(raw) is None
+    assert perf_counter() - start < 0.05

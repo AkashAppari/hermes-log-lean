@@ -60,7 +60,19 @@ class T(unittest.TestCase):
         for i in range(50):
             self.assertEqual(i, i)
     def test_bad(self):
-        self.assertEqual(3 * 3, 10, "math is broken")
+        self.assertEqual(3 * 3, 10, msg="math is broken")
+    def test_list(self):
+        self.assertEqual([1, 20, 3], [1, 21, 3])
+    def test_dict(self):
+        self.assertEqual({"count": 20}, {"count": 21})
+    def test_string(self):
+        self.assertEqual('''  first
+    left
+  last
+''', '''  first
+    right
+  last
+''')
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

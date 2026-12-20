@@ -3,6 +3,7 @@
 import re
 from enum import Enum, auto
 
+_MAX_BYTES = 512 * 1024
 _ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b\n]*(?:\x07|\x1b\\))")
 _FAILURE = re.compile(
     r'^\s*(?:E |>(?!>)|File "[^"]+", line \d+|StopIteration\b|'
@@ -21,7 +22,8 @@ _PYTEST_SUFFIX = (
     r"(?:\s{1,4096}+\[\s{0,4096}+\d{1,4}+%\])?+\s{0,4096}+$"
 )
 _PYTEST_STATUS = _PYTEST_ID + r"(?:PASSED|SKIPPED|XFAIL)" + _PYTEST_SUFFIX
-_EXTRA_PASS = r"^\s{0,4096}+(?:(?i:xfail)\b|console\.error\b(?![^\n]{0,4096}(?:\u25cf|FAIL|Expected|Received)))"
+_XFAIL = r"^\s{0,4096}+(?i:xfail)\b"
+_CONSOLE_PASS = re.compile(r"^\s*console\.error\b(?!.*(?:●|FAIL|Expected|Received|✕))")
 _UNITTEST = r"^(?:(?!>|E\s)\S+ \(\S+\)|\s+test_\w+ \(\S+\)|\s*Doctest:.*?) \.\.\. "
 _UNITTEST_OK = (
     rf"{_UNITTEST}(?:ok\b|skipped\b|expected failure\b)"
@@ -33,7 +35,7 @@ _FAILURE_DETAIL = re.compile(r"\bassert\b|\bpanic\b|Error Trace|Traceback|rror:"
 _RUNNER_PASS = re.compile(
     r"^\s*(?:✓|✔|√)|"
     r"^\s+test_\w+\s+\w+Error(?:\s+ok)?\s*$|"
-    rf"{_EXTRA_PASS}|{_GO_STATUS}|{_CARGO_OK}|"
+    rf"{_XFAIL}|{_GO_STATUS}|{_CARGO_OK}|"
     rf"{_UNITTEST_OK}|"
     rf"{_PYTEST_STATUS}|{_PYTEST_ID}XPASS{_PYTEST_SUFFIX}|"
     rf"^{_NODE_ID}\s+\w+Error\s+PASSED{_PYTEST_SUFFIX}"
@@ -50,7 +52,7 @@ _LOG_ERROR = re.compile(
 _LOG_FAILURE = re.compile(r"fail|assert|error:|exception|traceback", re.I)
 _NOISE = re.compile(
     r"^\s*(?:ok \d+|✓|✔|√|PASS\b|\.+\s*$|\[\d+/\d+\]|(?:[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]+|\d+%)\s*$)"
-    rf"|{_EXTRA_PASS}|{_PYTEST_STATUS}"
+    rf"|{_XFAIL}|{_CONSOLE_PASS.pattern}|{_PYTEST_STATUS}"
     rf"|{_UNITTEST_OK}|{_CARGO_OK}|{_GO_STATUS}"
     r"|^(?:npm WARN|npm http|Downloading |Collecting |Installing collected|Resolving dependencies)"
 )
@@ -97,6 +99,10 @@ def _continuation(line):
             and (line[0].isspace() or line.startswith(("E ", "-", "+", "?", "!"))))
 
 
+_UNIT_START = ("FAIL: ", "ERROR: ")
+_UNIT_END = re.compile(r"^(?:====|----|Ran \d+ tests?|OK|FAILED \()")
+
+
 def _blocks(lines):
     """Yield half-open spans, giving enclosing pytest sections precedence."""
     i = 0
@@ -105,6 +111,13 @@ def _blocks(lines):
         i += 1
         if _HEADER.match(lines[start]):
             while i < len(lines) and not (_HEADER.match(lines[i]) or _banner(lines[i])):
+                i += 1
+        elif lines[start].startswith(_UNIT_START):
+            # TextTestRunner puts an opening rule directly before the traceback.
+            if (i + 1 < len(lines) and _RULE.fullmatch(lines[i])
+                    and lines[i].startswith("----") and lines[i + 1].strip() == _TRACE):
+                i += 1
+            while i < len(lines) and not _UNIT_END.match(lines[i]):
                 i += 1
         elif lines[start].strip() == _TRACE:
             while i < len(lines):
@@ -146,7 +159,7 @@ def select(lines: list[str], kinds: list[Kind]) -> list[str] | None:
     for i, (line, kind) in enumerate(zip(lines, kinds, strict=True)):
         if i in blocks:
             end = blocks[i]
-            if end - i > 40:
+            if end - i > 40 and not line.startswith(_UNIT_START):
                 if any(kinds[j] is Kind.FAILURE or j in details for j in range(i + 20, end - 20)):
                     return None
                 result.extend(lines[i:i + 20])
@@ -192,7 +205,23 @@ def render(lines: list[str], total: int, trailing_newline: bool) -> str | None:
 _PASS_SUMMARY = re.compile(r"^=*\s*(?:0 failed,\s*)?\d+ passed\b")
 _FAILED_COUNT = re.compile(r"\b[1-9]\d* (?:failed|errors?)\b")
 _DOC_TEST = re.compile(r"^\s*test_\w+ \(\S+\)\s*$")
-_CONSOLE = re.compile(r"^\s*(?:●\s+Console\s*$|console\.error\b)")
+_CONSOLE = re.compile(r"^\s*console\.\w+")
+_CONSOLE_FAILURE = re.compile(r"●|Expected|Received|✕")
+
+
+def _passing_console(lines):
+    ignored = set()
+    i = 0
+    while i < len(lines):
+        start = i
+        i += 1
+        if not _CONSOLE.match(lines[start]):
+            continue
+        while i < len(lines) and (not lines[i] or lines[i][0].isspace()) and not _CONSOLE.match(lines[i]):
+            i += 1
+        if not any(_CONSOLE_FAILURE.search(lines[j]) for j in range(start, i)):
+            ignored.update(range(start, i))
+    return ignored
 
 
 def _diagnostics(lines, kinds):
@@ -200,20 +229,20 @@ def _diagnostics(lines, kinds):
     green_pytest = any(_PASS_SUMMARY.match(s) and not _FAILED_COUNT.search(s) for s in lines)
     green_jest = any(re.match(r"^\s*(?:PASS\s+\S|(?:Tests|Test Suites):\s+\d+ passed\b)", s)
                      and not _FAILED_COUNT.search(s) for s in lines)
-    warnings = console = False
+    warnings = False
+    console = _passing_console(lines) if green_jest else set()
     for i, (line, kind) in enumerate(zip(lines, kinds, strict=True)):
         if green_pytest and _banner(line):
             warnings = "warnings summary" in line.lower()
-        if green_jest and ((line.strip() and not line[0].isspace())
-                           or line.lstrip().startswith(("● ", "FAIL "))):
-            console = False
-        if green_jest and _CONSOLE.match(line):
-            console = True
-        if kind is not Kind.FAILURE or warnings or console:
+        if kind is not Kind.FAILURE or warnings or i in console or (
+            green_jest and line.strip() == "● Console"
+        ):
+            continue
+        if not green_jest and _CONSOLE_PASS.match(line):
             continue
         if i and _DOC_TEST.match(lines[i - 1]) and (
-            re.search(r"\.\.\. ok\s*$", line)
-            or (i + 1 < len(lines) and lines[i + 1].strip() == "ok")
+            re.search(r"\.\.\. (?:ok|expected failure)\s*$", line)
+            or (i + 1 < len(lines) and lines[i + 1].strip() in ("ok", "expected failure"))
         ):
             continue
         yield line
@@ -222,6 +251,8 @@ def _diagnostics(lines, kinds):
 def lean(text: str) -> str | None:
     """Return None whenever Hermes should use the original capture."""
     try:
+        if len(text) > _MAX_BYTES or len(text.encode()) > _MAX_BYTES:
+            return None
         if any(len(line) > 4096 or len(line.encode()) > 4096 for line in text.split("\n")):
             return None
         if text.startswith("[log-lean]"):

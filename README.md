@@ -7,7 +7,8 @@ Hermes keeps the full capture separately. Requires Hermes 0.21+ and Python
 
 ## When the hook filters
 
-The raw capture must contain at least 4,000 characters or 80 LF characters.
+Before ANSI stripping or line splitting, captures larger than 512 KB are passed through untouched
+(524,288 UTF-8 bytes). The raw capture must contain at least 4,000 characters or 80 LF characters.
 The hook leaves its own output alone. Before classification it strips all
 ANSI CSI sequences, including colors, cursor moves and erase commands, and
 single-line OSC sequences terminated by BEL or ESC followed by a backslash.
@@ -22,9 +23,8 @@ At least five lines must be noise. Recognised test output includes
   Both forms require PASSED, SKIPPED or XFAIL. A parenthesised reason
   and a percentage such as [ 42%] are optional.
 - pytest summary entries starting with XFAIL or xfail.
-- Jest lines starting with `console.error` after optional indentation count
-  as passing only if the same line contains none of `●`, `FAIL`, `Expected`
-  or `Received`.
+- In passing Jest output, a `console.*` line and its indented continuation
+  count as passing unless the block contains `●`, `Expected`, `Received` or `✕`.
 - unittest results with `... ok`, `... skipped` or `... expected failure`
   and optional descriptions or reasons. These include indented
   `test_name (module.Class) ... ok` and two-line results with a
@@ -68,7 +68,7 @@ Unknown statuses get ordinary diagnostic and context handling.
 
 These exclusions apply only to the decision to filter. Once triggered,
 the filter keeps pytest failure sections and bare Python tracebacks together,
-including blanks and repeated lines. For blocks longer than 40 lines it
+including blanks and repeated lines. For these blocks longer than 40 lines it
 keeps the first and last 20 with a trim marker between them. If the middle
 contains a diagnostic or its immediate details, the hook returns the original
 capture. Outside blocks it keeps two lines before and three after a diagnostic
@@ -79,6 +79,12 @@ progress noise and collapses repeated context and blank lines. Repeated
 diagnostics are retained. Summary tokens in the final three lines include
 `passed`, `failed`, `error`, `exit code`, `BUILD FAILED`, `npm ERR!`, `real`
 followed by a tab, and a leading uppercase `OK`.
+
+Unittest blocks starting with `FAIL: ` or `ERROR: ` keep every message line,
+including blank lines and diffs, without the 40-line trim. The block ends
+before the next `====` or `----` divider or a summary starting with `Ran N test`,
+`Ran N tests`, `OK` or `FAILED (`. The opening dashed rule immediately before
+the traceback belongs to the block.
 
 Above 80 retained lines it shows the first 60 and last 20 separated by a
 marker. If that cut would hide a diagnostic, start on an indented line or
