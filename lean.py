@@ -3,6 +3,10 @@
 import re
 from enum import Enum, auto
 
+_MAX_BYTES = 512 * 1024
+_UNIT_END = re.compile(r"^(?:====|----|Ran \d+ tests?|OK|FAILED \()")
+_CONSOLE = re.compile(r"^\s*console\.\w+")
+_JEST_DETAIL = re.compile(r"●|Expected|Received|✕")
 _ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b\n]*(?:\x07|\x1b\\))")
 _FAILURE = re.compile(
     r'^\s*(?:E |>(?!>)|File "[^"]+", line \d+|StopIteration\b|'
@@ -79,6 +83,14 @@ _TRACE = "Traceback (most recent call last):"
 _TRIM = "[... trimmed by log-lean ...]"
 
 
+def _unit_start(lines, i):
+    if lines[i].startswith(("FAIL: ", "ERROR: ")):
+        return True
+    # unittest puts a dashed separator between the heading and traceback.
+    return (i >= 2 and lines[i] == _TRACE and lines[i - 1].startswith("----")
+            and lines[i - 2].startswith(("FAIL: ", "ERROR: ")))
+
+
 def _blocks(lines):
     """Yield half-open spans, giving enclosing pytest sections precedence."""
     i = 0
@@ -87,6 +99,9 @@ def _blocks(lines):
         i += 1
         if _HEADER.match(lines[start]):
             while i < len(lines) and not (_HEADER.match(lines[i]) or _BANNER.match(lines[i])):
+                i += 1
+        elif _unit_start(lines, start):
+            while i < len(lines) and not _UNIT_END.match(lines[i]):
                 i += 1
         elif lines[start].strip() == _TRACE:
             while i < len(lines):
@@ -118,7 +133,7 @@ def select(lines: list[str], kinds: list[Kind]) -> list[str]:
     for i, (line, kind) in enumerate(zip(lines, kinds, strict=True)):
         if i in blocks:
             end = blocks[i]
-            if end - i > 40:
+            if end - i > 40 and not _unit_start(lines, i):
                 result.extend(lines[i:i + 20])
                 result.append(_TRIM)
                 result.extend(lines[end - 20:end])
@@ -153,9 +168,37 @@ def render(lines: list[str], total: int, trailing_newline: bool) -> str | None:
     return "\n".join([header, *lines]) + ("\n" if trailing_newline else "")
 
 
+def _gate_lines(lines, kinds):
+    """Skip expected failures with docstrings and benign Jest console blocks."""
+    passed = False
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if suite := re.match(r"^\s*(PASS|FAIL)(?:\s|$)", line):
+            passed = suite[1] == "PASS"
+        if passed and _CONSOLE.match(line):
+            start = i
+            i += 1
+            while i < len(lines) and (not lines[i] or lines[i][0].isspace()):
+                if _CONSOLE.match(lines[i]):
+                    break
+                i += 1
+            if any(_JEST_DETAIL.search(lines[j]) for j in range(start, i)):
+                yield from (lines[j] for j in range(start, i) if kinds[j] is Kind.FAILURE)
+            continue
+        if kinds[i] is Kind.FAILURE and not (
+            i and line.rstrip().endswith("... expected failure")
+            and re.fullmatch(r"\s*test_\w+ \(\S+\)\s*", lines[i - 1])
+        ):
+            yield line
+        i += 1
+
+
 def lean(text: str) -> str | None:
     """Return None whenever Hermes should use the original capture."""
     try:
+        if len(text) > _MAX_BYTES or len(text.encode("utf-8")) > _MAX_BYTES:
+            return None
         if text.startswith("[log-lean]"):
             return text
         if len(text) < 4000 and text.count("\n") < 80:
@@ -169,12 +212,11 @@ def lean(text: str) -> str | None:
         if kinds.count(Kind.NOISE) < 5:
             return None
         if not any(
-            kind is Kind.FAILURE
-            and not _RUNNER_PASS.match(line)
+            not _RUNNER_PASS.match(line)
             and (not _BARE_PASS.match(line) or _FAILURE_DETAIL.search(line))
             and (not _LOG_ERROR.match(line) or _LOG_FAILURE.search(line))
             and _FAILURE.search(_ZERO_COUNT.sub(" ", line))
-            for line, kind in zip(lines, kinds, strict=True)
+            for line in _gate_lines(lines, kinds)
         ):
             return None
         return render(select(lines, kinds), len(lines), text.endswith("\n"))

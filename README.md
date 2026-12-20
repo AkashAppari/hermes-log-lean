@@ -7,6 +7,9 @@ Hermes keeps the full capture separately. Requires Hermes 0.21+ and Python
 
 ## When the hook filters
 
+Before ANSI stripping, captures larger than 512 KB are passed through untouched
+(524,288 UTF-8 bytes).
+
 The raw capture must contain at least 4,000 characters or 80 LF characters.
 The hook leaves its own output alone. Before classification it strips all
 ANSI CSI sequences, including colors, cursor moves and erase commands, and
@@ -67,6 +70,12 @@ including blanks and repeated lines. For blocks longer than 40 lines it keeps
 the first and last 20 with a trim marker between them. Outside blocks it keeps
 two lines before and three after each standalone diagnostic, and retains
 summary lines among the final three lines.
+
+For unittest, the filter keeps every line from `FAIL: ` or `ERROR: ` up to
+the next line starting with `====`, `----`, a `Ran N tests` count, `OK` or
+`FAILED (`. A traceback following the heading's dashed divider gets the
+same protection. These blocks skip the 40-line trim. If the 80-line cut
+would remove any part of one, the hook passes through the full capture.
 It removes passing and progress noise, collapses blank runs and consecutive
 duplicates, and keeps every diagnostic in order, including repeats.
 Above 80 retained lines it shows the first
@@ -105,7 +114,8 @@ Move the installed `~/.hermes/plugins/log-lean/` directory outside
 
 Run `pytest -q`, `python -m pytest -q` and `python -m compileall .` from the checkout.
 
-`tests/fixtures/real/` holds verbatim captures of pytest, unittest and Python runs.
+`tests/fixtures/real/` holds captures of pytest, unittest and Python runs.
+The unittest capture uses a relative traceback path.
 Regenerate them with `python scripts/capture_fixtures.py` from the checkout.
 
 Inspired by the MIT-licensed `run-lean.mjs` command wrapper in

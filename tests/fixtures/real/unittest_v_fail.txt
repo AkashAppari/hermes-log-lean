@@ -1,15 +1,64 @@
-test_bad (__main__.T.test_bad) ... FAIL
+test_dict (__main__.T.test_dict) ... FAIL
+test_int (__main__.T.test_int) ... FAIL
+test_list (__main__.T.test_list) ... FAIL
 test_ok (__main__.T.test_ok) ... ok
+test_string (__main__.T.test_string) ... FAIL
 
 ======================================================================
-FAIL: test_bad (__main__.T.test_bad)
+FAIL: test_dict (__main__.T.test_dict)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\uni_test.py", line 8, in test_bad
-    self.assertEqual(3 * 3, 10, "math is broken")
+  File "uni_test.py", line 12, in test_dict
+    self.assertEqual({"count": 123}, {"count": 124})
+AssertionError: {'count': 123} != {'count': 124}
+- {'count': 123}
+?             ^
+
++ {'count': 124}
+?             ^
+
+
+======================================================================
+FAIL: test_int (__main__.T.test_int)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "uni_test.py", line 8, in test_int
+    self.assertEqual(3 * 3, 10, msg="math is broken")
 AssertionError: 9 != 10 : math is broken
 
+======================================================================
+FAIL: test_list (__main__.T.test_list)
 ----------------------------------------------------------------------
-Ran 2 tests in 0.001s
+Traceback (most recent call last):
+  File "uni_test.py", line 10, in test_list
+    self.assertEqual([1, 22, 3], [1, 23, 3])
+AssertionError: Lists differ: [1, 22, 3] != [1, 23, 3]
 
-FAILED (failures=1)
+First differing element 1:
+22
+23
+
+- [1, 22, 3]
+?      ^
+
++ [1, 23, 3]
+?      ^
+
+
+======================================================================
+FAIL: test_string (__main__.T.test_string)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "uni_test.py", line 14, in test_string
+    self.assertEqual('''  first
+AssertionError: '  first\n    left\n  last' != '  first\n    right\n  last'
+    first
+-     left
++     right
+    last
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=4)

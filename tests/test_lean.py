@@ -318,3 +318,50 @@ def test_only_lf_splits_lines(diagnostic):
 def test_separators_and_nonconsecutive_context():
     block = "-----\n|\nERROR\ncontext\nok 1\ncontext"
     assert lean.lean("ok 1\n" * 80 + block).partition("\n")[2] == block.replace("ok 1\n", "")
+
+
+@pytest.mark.parametrize("case", ["int", "list", "dict", "string"])
+def test_unittest_message(case):
+    raw = (Path(__file__).parent / "fixtures/real/unittest_v_fail.txt").read_text()
+    heading = f"FAIL: test_{case} "
+    section = raw.split(heading, 1)[1].split("\n", 2)[2]
+    message = section.split("\n====", 1)[0].split("\n----", 1)[0]
+    out = lean.lean("ok 1\n" * 80 + raw)
+    assert heading in out
+    assert message in out
+
+
+def test_unittest_long_message():
+    body = "ERROR: test_bad\n" + "  repeated\n" * 55
+    noise = "ok 1\n" * 80
+    assert body in lean.lean(noise + body + "Ran 1 test\n")
+    assert lean.lean(noise + body + "more\n" * 30 + "OK\n") is None
+
+
+def test_expected_failure_docstring():
+    raw = "test_ok (m.T.test_ok) ... ok\n" * 80
+    raw += "test_bad (m.T.test_bad)\nAssertionError: known issue ... expected failure\n"
+    assert lean.lean(raw + "Ran 81 tests\n\nOK (expected failures=1)\n") is None
+
+
+def test_jest_green_console():
+    raw = "PASS suite.test.js\n" + "  ✓ works\n" * 80
+    for method in ("log", "warn", "error"):
+        raw += f"  console.{method}\n    ERROR: simulated\n    TypeError: example\n\n"
+    assert lean.lean(raw + "Tests: 80 passed\n") is None
+    for marker in ("●", "Expected", "Received", "✕"):
+        assert lean.lean(raw + f"    {marker} mismatch\n") is not None
+
+
+def test_large_capture():
+    raw = "ok 1\n" * 210000 + "ERROR\n"
+    start = perf_counter()
+    assert lean.lean(raw) is None
+    assert perf_counter() - start < 0.05
+
+
+def test_utf8_limit():
+    prefix = "ok 1\n" * 80 + "ERROR\n"
+    raw = prefix + "é" * ((512 * 1024 - len(prefix)) // 2)
+    assert lean.lean(raw) is not None
+    assert lean.lean(raw + "x") is None
