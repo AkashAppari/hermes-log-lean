@@ -127,9 +127,45 @@ def test_bare_with_noise():
     assert body[0] == "Traceback (most recent call last):"
     assert sum(line.startswith('  File "') for line in body) == 57
     out = lean.lean(NOISE + "\n".join(body + ["unrelated"]))
-    assert out.splitlines()[1:] == body[:20] + [MARKER] + body[-20:]
+    assert out is None  # File locations in the middle are diagnostics.
 
 
 def test_global_cut():
     body = ["___ failure ___", "ERROR"] + ["context"] * 45
     assert lean.lean(NOISE + "\n".join(body * 2)) is None
+
+
+def test_fixture_privacy():
+    for path in REAL.rglob("*"):
+        if path.is_file():
+            data = lean.strip_ansi(path.read_bytes().decode())
+            data = data.replace(r"C:\Users\dev\proj", "").replace("/home/dev/proj", "")
+            data = data.replace("dev@example.invalid", "")
+            assert not re.search(r"(?i)users[\\/]|/home/|@[\w.-]+\.\w+|[a-z]:[\\/]\w", data), path.name
+
+
+def test_middle_diff():
+    raw = read("pytest_v_diff")
+    block = blocks(raw)["test_diff"]
+    assert len(block) > 40
+    assert any(re.match(r"E +assert ", line) for line in block[30:-20])
+    assert lean.lean(raw) is None
+    for pattern in (r"E +assert ", r"E +- ", r"E +\+ "):
+        assert any(re.match(pattern, line) for line in block)
+
+
+def test_exception_details():
+    body = ["ValueError: mismatch"] + [f"    detail {i}" for i in range(10)]
+    assert lean.lean(NOISE + "\n".join(body)).splitlines()[1:] == body
+
+
+def test_scrub_before_write():
+    tmp_path = Path.cwd() / "scratch"
+    capture = import_module(f"{plugin.__name__}.scripts.capture_fixtures")
+    token = "a1" * 24
+    with patch.object(capture.getpass, "getuser", return_value="sampleuser"), \
+         patch.object(capture.socket, "gethostname", return_value="samplehost"):
+        raw = f"{tmp_path}/test.py::test_x sampleuser samplehost user@example.invalid token=abc {token}"
+        clean = capture.scrub(raw, tmp_path)
+    assert clean.endswith("/test.py::test_x dev host dev@example.invalid token=<redacted> <redacted>")
+    assert str(tmp_path) not in clean
