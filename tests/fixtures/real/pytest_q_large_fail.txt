@@ -1,0 +1,671 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................... [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+..........................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                 [100%]
+================================== FAILURES ===================================
+_____________________________ test_fail_first[0] ______________________________
+
+i = 0
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 0 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[1] ______________________________
+
+i = 1
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 1 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[2] ______________________________
+
+i = 2
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 2 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[3] ______________________________
+
+i = 3
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 3 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[4] ______________________________
+
+i = 4
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 4 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[5] ______________________________
+
+i = 5
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 5 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[6] ______________________________
+
+i = 6
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 6 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[7] ______________________________
+
+i = 7
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 7 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[8] ______________________________
+
+i = 8
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 8 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[9] ______________________________
+
+i = 9
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 9 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[10] _____________________________
+
+i = 10
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 10 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[11] _____________________________
+
+i = 11
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 11 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[12] _____________________________
+
+i = 12
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 12 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[13] _____________________________
+
+i = 13
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 13 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[14] _____________________________
+
+i = 14
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 14 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[15] _____________________________
+
+i = 15
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 15 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[16] _____________________________
+
+i = 16
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 16 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[17] _____________________________
+
+i = 17
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 17 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[18] _____________________________
+
+i = 18
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 18 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[19] _____________________________
+
+i = 19
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 19 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[20] _____________________________
+
+i = 20
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 20 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[21] _____________________________
+
+i = 21
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 21 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[22] _____________________________
+
+i = 22
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 22 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[23] _____________________________
+
+i = 23
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 23 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[24] _____________________________
+
+i = 24
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 24 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[25] _____________________________
+
+i = 25
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 25 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[26] _____________________________
+
+i = 26
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 26 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[27] _____________________________
+
+i = 27
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 27 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[28] _____________________________
+
+i = 28
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 28 < 0
+
+tests\test_quiet.py:8: AssertionError
+_____________________________ test_fail_first[29] _____________________________
+
+i = 29
+
+    @parametrize("i", range(30))
+    def test_fail_first(i):
+>       assert i < 0
+E       assert 29 < 0
+
+tests\test_quiet.py:8: AssertionError
+________________________________ test_fail[30] ________________________________
+
+i = 30
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 30 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[31] ________________________________
+
+i = 31
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 31 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[32] ________________________________
+
+i = 32
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 32 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[33] ________________________________
+
+i = 33
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 33 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[34] ________________________________
+
+i = 34
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 34 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[35] ________________________________
+
+i = 35
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 35 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[36] ________________________________
+
+i = 36
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 36 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[37] ________________________________
+
+i = 37
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 37 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[38] ________________________________
+
+i = 38
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 38 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[39] ________________________________
+
+i = 39
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 39 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[40] ________________________________
+
+i = 40
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 40 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[41] ________________________________
+
+i = 41
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 41 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[42] ________________________________
+
+i = 42
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 42 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[43] ________________________________
+
+i = 43
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 43 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[44] ________________________________
+
+i = 44
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 44 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[45] ________________________________
+
+i = 45
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 45 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[46] ________________________________
+
+i = 46
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 46 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[47] ________________________________
+
+i = 47
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 47 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[48] ________________________________
+
+i = 48
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 48 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[49] ________________________________
+
+i = 49
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 49 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[50] ________________________________
+
+i = 50
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 50 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[51] ________________________________
+
+i = 51
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 51 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[52] ________________________________
+
+i = 52
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 52 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[53] ________________________________
+
+i = 53
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 53 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[54] ________________________________
+
+i = 54
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 54 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[55] ________________________________
+
+i = 55
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 55 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[56] ________________________________
+
+i = 56
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 56 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[57] ________________________________
+
+i = 57
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 57 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[58] ________________________________
+
+i = 58
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 58 < 0
+
+tests\test_quiet.py:16: AssertionError
+________________________________ test_fail[59] ________________________________
+
+i = 59
+
+    @parametrize("i", range(30, 60))
+    def test_fail(i):
+>       assert i < 0
+E       assert 59 < 0
+
+tests\test_quiet.py:16: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_quiet.py::test_fail_first[0] - assert 0 < 0
+FAILED tests/test_quiet.py::test_fail_first[1] - assert 1 < 0
+FAILED tests/test_quiet.py::test_fail_first[2] - assert 2 < 0
+FAILED tests/test_quiet.py::test_fail_first[3] - assert 3 < 0
+FAILED tests/test_quiet.py::test_fail_first[4] - assert 4 < 0
+FAILED tests/test_quiet.py::test_fail_first[5] - assert 5 < 0
+FAILED tests/test_quiet.py::test_fail_first[6] - assert 6 < 0
+FAILED tests/test_quiet.py::test_fail_first[7] - assert 7 < 0
+FAILED tests/test_quiet.py::test_fail_first[8] - assert 8 < 0
+FAILED tests/test_quiet.py::test_fail_first[9] - assert 9 < 0
+FAILED tests/test_quiet.py::test_fail_first[10] - assert 10 < 0
+FAILED tests/test_quiet.py::test_fail_first[11] - assert 11 < 0
+FAILED tests/test_quiet.py::test_fail_first[12] - assert 12 < 0
+FAILED tests/test_quiet.py::test_fail_first[13] - assert 13 < 0
+FAILED tests/test_quiet.py::test_fail_first[14] - assert 14 < 0
+FAILED tests/test_quiet.py::test_fail_first[15] - assert 15 < 0
+FAILED tests/test_quiet.py::test_fail_first[16] - assert 16 < 0
+FAILED tests/test_quiet.py::test_fail_first[17] - assert 17 < 0
+FAILED tests/test_quiet.py::test_fail_first[18] - assert 18 < 0
+FAILED tests/test_quiet.py::test_fail_first[19] - assert 19 < 0
+FAILED tests/test_quiet.py::test_fail_first[20] - assert 20 < 0
+FAILED tests/test_quiet.py::test_fail_first[21] - assert 21 < 0
+FAILED tests/test_quiet.py::test_fail_first[22] - assert 22 < 0
+FAILED tests/test_quiet.py::test_fail_first[23] - assert 23 < 0
+FAILED tests/test_quiet.py::test_fail_first[24] - assert 24 < 0
+FAILED tests/test_quiet.py::test_fail_first[25] - assert 25 < 0
+FAILED tests/test_quiet.py::test_fail_first[26] - assert 26 < 0
+FAILED tests/test_quiet.py::test_fail_first[27] - assert 27 < 0
+FAILED tests/test_quiet.py::test_fail_first[28] - assert 28 < 0
+FAILED tests/test_quiet.py::test_fail_first[29] - assert 29 < 0
+FAILED tests/test_quiet.py::test_fail[30] - assert 30 < 0
+FAILED tests/test_quiet.py::test_fail[31] - assert 31 < 0
+FAILED tests/test_quiet.py::test_fail[32] - assert 32 < 0
+FAILED tests/test_quiet.py::test_fail[33] - assert 33 < 0
+FAILED tests/test_quiet.py::test_fail[34] - assert 34 < 0
+FAILED tests/test_quiet.py::test_fail[35] - assert 35 < 0
+FAILED tests/test_quiet.py::test_fail[36] - assert 36 < 0
+FAILED tests/test_quiet.py::test_fail[37] - assert 37 < 0
+FAILED tests/test_quiet.py::test_fail[38] - assert 38 < 0
+FAILED tests/test_quiet.py::test_fail[39] - assert 39 < 0
+FAILED tests/test_quiet.py::test_fail[40] - assert 40 < 0
+FAILED tests/test_quiet.py::test_fail[41] - assert 41 < 0
+FAILED tests/test_quiet.py::test_fail[42] - assert 42 < 0
+FAILED tests/test_quiet.py::test_fail[43] - assert 43 < 0
+FAILED tests/test_quiet.py::test_fail[44] - assert 44 < 0
+FAILED tests/test_quiet.py::test_fail[45] - assert 45 < 0
+FAILED tests/test_quiet.py::test_fail[46] - assert 46 < 0
+FAILED tests/test_quiet.py::test_fail[47] - assert 47 < 0
+FAILED tests/test_quiet.py::test_fail[48] - assert 48 < 0
+FAILED tests/test_quiet.py::test_fail[49] - assert 49 < 0
+FAILED tests/test_quiet.py::test_fail[50] - assert 50 < 0
+FAILED tests/test_quiet.py::test_fail[51] - assert 51 < 0
+FAILED tests/test_quiet.py::test_fail[52] - assert 52 < 0
+FAILED tests/test_quiet.py::test_fail[53] - assert 53 < 0
+FAILED tests/test_quiet.py::test_fail[54] - assert 54 < 0
+FAILED tests/test_quiet.py::test_fail[55] - assert 55 < 0
+FAILED tests/test_quiet.py::test_fail[56] - assert 56 < 0
+FAILED tests/test_quiet.py::test_fail[57] - assert 57 < 0
+FAILED tests/test_quiet.py::test_fail[58] - assert 58 < 0
+FAILED tests/test_quiet.py::test_fail[59] - assert 59 < 0
+60 failed, 500 passed in 0.37s

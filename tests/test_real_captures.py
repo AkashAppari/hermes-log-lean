@@ -123,6 +123,38 @@ def test_cap_boundary():
         assert lean.lean(NOISE + "\n".join(body)).splitlines()[1:] == [cut(80)] + body
 
 
+def test_quiet_large_fail():
+    raw = read("pytest_q_large_fail")
+    lines = raw.splitlines()
+    n = next(i for i, line in enumerate(lines) if " FAILURES " in line)
+    assert sum(row.count("F") for row in lines[:n]) == 60
+    assert sum(line.startswith("FAILED tests/") for line in lines) == 60
+    assert lines[-1].startswith("60 failed, 500 passed in ")
+    out = lean.lean(raw)
+    assert out is not None and len(out) < len(raw)
+    header, marker, *report = out.splitlines()
+    assert header.startswith(f"[log-lean] {len(lines)} lines -> {len(report)} lines, {n} removed ")
+    assert marker == cut(n)
+    assert report == lines[n:]
+
+
+def test_quiet_large_pass():
+    assert lean.lean(read("pytest_q_large_pass")) is None
+
+
+def test_quiet_missing_summary():
+    raw = read("pytest_q_large_fail")
+    assert lean.lean(raw.split("short test summary info")[0]) is None
+    assert lean.lean(raw.replace("FAILED tests/", "ERROR tests/", 1)) is None
+
+
+def test_quiet_error_markers():
+    raw = "s.xX E [ 50%]\n" * 80
+    assert lean.lean(raw + "FAILED tests/test_demo.py::test_one\n") is None
+    errors = "ERROR tests/test_demo.py::test_one\n" * 80
+    assert lean.lean(raw + errors).endswith(errors)
+
+
 def test_small_captures():
     for name in ("pytest_q_fail", "unittest_v_fail"):
         assert lean.lean(read(name)) is None

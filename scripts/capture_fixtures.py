@@ -17,6 +17,23 @@ import tempfile
 
 DEST = Path(__file__).resolve().parents[1] / "tests/fixtures/real"
 SOURCES = {
+    "quiet/tests/test_quiet.py": """import pytest
+
+# Keep each run of F markers below the scrubber's token threshold.
+parametrize = pytest.mark.parametrize
+
+@parametrize("i", range(30))
+def test_fail_first(i):
+    assert i < 0
+
+@parametrize("i", range(500))
+def test_pass(i):
+    assert i >= 0
+
+@parametrize("i", range(30, 60))
+def test_fail(i):
+    assert i < 0
+""",
     "tests/test_demo.py": """import pytest
 
 @pytest.mark.parametrize("i", range(120))
@@ -142,6 +159,8 @@ CASES = {
     "pytest_v_fail_color": ["-m", "pytest", "-v", "tests", "--color=yes"],
     "pytest_v_deep_traceback": ["-m", "pytest", "-v", "deep/tests"],
     "pytest_q_fail": ["-m", "pytest", "-q", "deep/tests"],
+    "pytest_q_large_fail": ["-m", "pytest", "-q"],
+    "pytest_q_large_pass": ["-m", "pytest", "-q", "-k", "test_pass"],
     "unittest_v_fail": ["uni_test.py"],
     "pytest_v_long_block": ["-m", "pytest", "-v", "longpkg/tests"],
     "bare_traceback_no_noise": ["nest_run.py"],
@@ -217,12 +236,15 @@ def capture_cases(root, env, python, cases):
     if cases is HOST_CASES and "pytest 7.4.4" not in manifest[-1]:
         raise RuntimeError(f"expected pytest 7.4.4, got {manifest[-1]}")
     for name, args in cases.items():
-        nested = args == ["nest_run.py"]
-        command = ("cd longpkg && " if nested else "") + subprocess.list2cmdline(["python", *args])
-        run = subprocess.run([python, *args], cwd=root / "longpkg" if nested else root,
+        folder = "longpkg" if args == ["nest_run.py"] else ""
+        if name.startswith("pytest_q_large_"):
+            folder = "quiet"
+        command = (f"cd {folder} && " if folder else "") + subprocess.list2cmdline(["python", *args])
+        run = subprocess.run([python, *args], cwd=root / folder,
                              env=env, capture_output=True)
         data = scrub((run.stdout + run.stderr).decode(), root, python).encode()
-        if run.returncode != (0 if name.startswith("pytest_v_pass") else 1) or b"\r" in data:
+        passing = name.startswith("pytest_v_pass") or name == "pytest_q_large_pass"
+        if run.returncode != (0 if passing else 1) or b"\r" in data:
             raise RuntimeError(f"{command}: exit {run.returncode}, CR count {data.count(bytes([13]))}, {data[-300:]!r}")
         with open(DEST / f"{name}.txt", "wb") as file:
             file.write(data)

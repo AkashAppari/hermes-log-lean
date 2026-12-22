@@ -40,6 +40,7 @@ _PYTEST_SUFFIX = (
     r"(?:\s{1,4096}+\[\s{0,4096}+\d{1,4}+%\])?+\s{0,4096}+$"
 )
 _PYTEST_STATUS = _PYTEST_ID + r"(?:PASSED|SKIPPED|XFAIL)" + _PYTEST_SUFFIX
+_QUIET = re.compile(r" *[.sxXFE][.sxXFE ]*(?:\[ *(?:[0-9]{1,2}|100)%\])?")
 _XDIST = r"^\[gw\d+\]\s+(?:\[\s*\d+%\]\s+)?(?:PASSED|SKIPPED|XFAIL)\s+(?=\S)"
 _XFAIL = r"^\s{0,4096}+(?i:xfail)\b"
 _CONSOLE_PASS = re.compile(r"^\s*console\.error\b(?!.*(?:●|FAIL|Expected|Received|✕))")
@@ -98,11 +99,13 @@ def strip_ansi(text: str) -> str:
     return _ANSI.sub("", text)
 
 
-def classify(line: str) -> Kind:
+def classify(line: str, *, quiet=True) -> Kind:
     if len(line) > 4096:
         return Kind.OTHER
     if not line.strip():
         return Kind.BLANK
+    if quiet and _QUIET.fullmatch(line):
+        return Kind.NOISE
     if _FAILURE.search(line):
         return Kind.FAILURE
     # A progress bar may overwrite itself with something that is not noise.
@@ -118,9 +121,9 @@ _UNIT_NAME = re.compile(r"^\s*test_\w+ \(\S+\)\s*$")
 _UNIT_DONE = re.compile(r"\.\.\. (?:ok|skipped\b.*|expected failure)\s*$")
 
 
-def _classify_all(lines):
+def _classify_all(lines, quiet_end=0):
     """Classify lines, treating a test's start line as noise only if the test passed."""
-    kinds = [classify(line) for line in lines]
+    kinds = [classify(line, quiet=i < quiet_end) for i, line in enumerate(lines)]
     go = {m[1] for line in lines if (m := _GO_DONE.match(line))}
     xdist = {m[1].strip() for line in lines if (m := _XDIST_DONE.match(line))}
     for i, line in enumerate(lines):
@@ -351,7 +354,25 @@ def lean(text: str) -> str | None:
         if len(lines) < 6:
             return None
         bare = [line.rstrip("\r") for line in lines]
-        kinds = _classify_all(bare)
+        # Quiet reports can contain matrix-shaped source text and repeated
+        # diagnostics. Leave the entire report after the matrix intact.
+        end = next((i for i, line in enumerate(bare) if _BANNER.match(line)
+                    and "test session starts" not in line), len(lines))
+        matrix = [line for line in bare[:end] if _QUIET.fullmatch(line)]
+        # Bare x/s text alone is ambiguous outside a quiet run.
+        quiet = any("%" in row or "F" in row or "E" in row for row in matrix)
+        if quiet:
+            summary = next((i for i in range(end, len(bare))
+                            if "short test summary info" in bare[i] and _BANNER.match(bare[i])), end)
+            entries = bare[summary:] if end < len(lines) else bare
+            for marker, status in (("F", "FAILED "), ("E", "ERROR ")):
+                if sum(row.count(marker) for row in matrix) > sum(
+                    line.startswith(status) and bool(line[len(status):].strip()) for line in entries
+                ):
+                    return None
+        else:
+            end = len(lines)
+        kinds = _classify_all(bare, end if quiet else 0)
         if kinds.count(Kind.NOISE) < 5:
             return None
         if not any(
@@ -362,7 +383,8 @@ def lean(text: str) -> str | None:
             for line in _diagnostics(bare, kinds)
         ):
             return None
-        kept, removed = select(lines, kinds)
+        kept, removed = select(lines[:end], kinds[:end])
+        kept.extend(lines[end:])
         if not removed:
             return None
         result = render(kept, len(lines), removed, text.endswith("\n"))

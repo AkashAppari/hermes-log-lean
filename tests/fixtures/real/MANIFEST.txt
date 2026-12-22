@@ -8,6 +8,8 @@ pytest_v_fail.txt | python -m pytest -v tests | 14548 bytes | 213 lines | ANSI=F
 pytest_v_fail_color.txt | python -m pytest -v tests --color=yes | 18866 bytes | 213 lines | ANSI=True | trailing_newline=True
 pytest_v_deep_traceback.txt | python -m pytest -v deep/tests | 8170 bytes | 127 lines | ANSI=False | trailing_newline=True
 pytest_q_fail.txt | python -m pytest -q deep/tests | 1452 bytes | 39 lines | ANSI=False | trailing_newline=True
+pytest_q_large_fail.txt | cd quiet && python -m pytest -q | 18341 bytes | 671 lines | ANSI=False | trailing_newline=True
+pytest_q_large_pass.txt | cd quiet && python -m pytest -q -k test_pass | 595 bytes | 8 lines | ANSI=False | trailing_newline=True
 unittest_v_fail.txt | python uni_test.py | 1992 bytes | 64 lines | ANSI=False | trailing_newline=True
 pytest_v_long_block.txt | python -m pytest -v longpkg/tests | 13113 bytes | 283 lines | ANSI=False | trailing_newline=True
 bare_traceback_no_noise.txt | cd longpkg && python nest_run.py | 6642 bytes | 172 lines | ANSI=False | trailing_newline=True
