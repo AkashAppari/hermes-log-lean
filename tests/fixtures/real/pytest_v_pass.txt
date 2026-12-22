@@ -1,7 +1,7 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\moxap\AppData\Local\Programs\Python\Python312\python.exe
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Python313\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk
+rootdir: C:\proj
 plugins: anyio-4.16.0
 collecting ... collected 162 items / 2 deselected / 160 selected
 
@@ -166,4 +166,4 @@ tests/test_demo.py::test_ok_named[37] PASSED                             [ 98%]
 tests/test_demo.py::test_ok_named[38] PASSED                             [ 99%]
 tests/test_demo.py::test_ok_named[39] PASSED                             [100%]
 
-====================== 160 passed, 2 deselected in 0.10s ======================
+====================== 160 passed, 2 deselected in 0.09s ======================

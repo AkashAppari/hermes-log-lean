@@ -1,0 +1,205 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-7.4.4, pluggy-1.7.0 -- C:\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\proj
+plugins: xdist-3.9.0
+collecting ... collected 162 items
+
+tests/test_demo.py::test_ok[0] PASSED                                    [  0%]
+tests/test_demo.py::test_ok[1] PASSED                                    [  1%]
+tests/test_demo.py::test_ok[2] PASSED                                    [  1%]
+tests/test_demo.py::test_ok[3] PASSED                                    [  2%]
+tests/test_demo.py::test_ok[4] PASSED                                    [  3%]
+tests/test_demo.py::test_ok[5] PASSED                                    [  3%]
+tests/test_demo.py::test_ok[6] PASSED                                    [  4%]
+tests/test_demo.py::test_ok[7] PASSED                                    [  4%]
+tests/test_demo.py::test_ok[8] PASSED                                    [  5%]
+tests/test_demo.py::test_ok[9] PASSED                                    [  6%]
+tests/test_demo.py::test_ok[10] PASSED                                   [  6%]
+tests/test_demo.py::test_ok[11] PASSED                                   [  7%]
+tests/test_demo.py::test_ok[12] PASSED                                   [  8%]
+tests/test_demo.py::test_ok[13] PASSED                                   [  8%]
+tests/test_demo.py::test_ok[14] PASSED                                   [  9%]
+tests/test_demo.py::test_ok[15] PASSED                                   [  9%]
+tests/test_demo.py::test_ok[16] PASSED                                   [ 10%]
+tests/test_demo.py::test_ok[17] PASSED                                   [ 11%]
+tests/test_demo.py::test_ok[18] PASSED                                   [ 11%]
+tests/test_demo.py::test_ok[19] PASSED                                   [ 12%]
+tests/test_demo.py::test_ok[20] PASSED                                   [ 12%]
+tests/test_demo.py::test_ok[21] PASSED                                   [ 13%]
+tests/test_demo.py::test_ok[22] PASSED                                   [ 14%]
+tests/test_demo.py::test_ok[23] PASSED                                   [ 14%]
+tests/test_demo.py::test_ok[24] PASSED                                   [ 15%]
+tests/test_demo.py::test_ok[25] PASSED                                   [ 16%]
+tests/test_demo.py::test_ok[26] PASSED                                   [ 16%]
+tests/test_demo.py::test_ok[27] PASSED                                   [ 17%]
+tests/test_demo.py::test_ok[28] PASSED                                   [ 17%]
+tests/test_demo.py::test_ok[29] PASSED                                   [ 18%]
+tests/test_demo.py::test_ok[30] PASSED                                   [ 19%]
+tests/test_demo.py::test_ok[31] PASSED                                   [ 19%]
+tests/test_demo.py::test_ok[32] PASSED                                   [ 20%]
+tests/test_demo.py::test_ok[33] PASSED                                   [ 20%]
+tests/test_demo.py::test_ok[34] PASSED                                   [ 21%]
+tests/test_demo.py::test_ok[35] PASSED                                   [ 22%]
+tests/test_demo.py::test_ok[36] PASSED                                   [ 22%]
+tests/test_demo.py::test_ok[37] PASSED                                   [ 23%]
+tests/test_demo.py::test_ok[38] PASSED                                   [ 24%]
+tests/test_demo.py::test_ok[39] PASSED                                   [ 24%]
+tests/test_demo.py::test_ok[40] PASSED                                   [ 25%]
+tests/test_demo.py::test_ok[41] PASSED                                   [ 25%]
+tests/test_demo.py::test_ok[42] PASSED                                   [ 26%]
+tests/test_demo.py::test_ok[43] PASSED                                   [ 27%]
+tests/test_demo.py::test_ok[44] PASSED                                   [ 27%]
+tests/test_demo.py::test_ok[45] PASSED                                   [ 28%]
+tests/test_demo.py::test_ok[46] PASSED                                   [ 29%]
+tests/test_demo.py::test_ok[47] PASSED                                   [ 29%]
+tests/test_demo.py::test_ok[48] PASSED                                   [ 30%]
+tests/test_demo.py::test_ok[49] PASSED                                   [ 30%]
+tests/test_demo.py::test_ok[50] PASSED                                   [ 31%]
+tests/test_demo.py::test_ok[51] PASSED                                   [ 32%]
+tests/test_demo.py::test_ok[52] PASSED                                   [ 32%]
+tests/test_demo.py::test_ok[53] PASSED                                   [ 33%]
+tests/test_demo.py::test_ok[54] PASSED                                   [ 33%]
+tests/test_demo.py::test_ok[55] PASSED                                   [ 34%]
+tests/test_demo.py::test_ok[56] PASSED                                   [ 35%]
+tests/test_demo.py::test_ok[57] PASSED                                   [ 35%]
+tests/test_demo.py::test_ok[58] PASSED                                   [ 36%]
+tests/test_demo.py::test_ok[59] PASSED                                   [ 37%]
+tests/test_demo.py::test_ok[60] PASSED                                   [ 37%]
+tests/test_demo.py::test_ok[61] PASSED                                   [ 38%]
+tests/test_demo.py::test_ok[62] PASSED                                   [ 38%]
+tests/test_demo.py::test_ok[63] PASSED                                   [ 39%]
+tests/test_demo.py::test_ok[64] PASSED                                   [ 40%]
+tests/test_demo.py::test_ok[65] PASSED                                   [ 40%]
+tests/test_demo.py::test_ok[66] PASSED                                   [ 41%]
+tests/test_demo.py::test_ok[67] PASSED                                   [ 41%]
+tests/test_demo.py::test_ok[68] PASSED                                   [ 42%]
+tests/test_demo.py::test_ok[69] PASSED                                   [ 43%]
+tests/test_demo.py::test_ok[70] PASSED                                   [ 43%]
+tests/test_demo.py::test_ok[71] PASSED                                   [ 44%]
+tests/test_demo.py::test_ok[72] PASSED                                   [ 45%]
+tests/test_demo.py::test_ok[73] PASSED                                   [ 45%]
+tests/test_demo.py::test_ok[74] PASSED                                   [ 46%]
+tests/test_demo.py::test_ok[75] PASSED                                   [ 46%]
+tests/test_demo.py::test_ok[76] PASSED                                   [ 47%]
+tests/test_demo.py::test_ok[77] PASSED                                   [ 48%]
+tests/test_demo.py::test_ok[78] PASSED                                   [ 48%]
+tests/test_demo.py::test_ok[79] PASSED                                   [ 49%]
+tests/test_demo.py::test_ok[80] PASSED                                   [ 50%]
+tests/test_demo.py::test_ok[81] PASSED                                   [ 50%]
+tests/test_demo.py::test_ok[82] PASSED                                   [ 51%]
+tests/test_demo.py::test_ok[83] PASSED                                   [ 51%]
+tests/test_demo.py::test_ok[84] PASSED                                   [ 52%]
+tests/test_demo.py::test_ok[85] PASSED                                   [ 53%]
+tests/test_demo.py::test_ok[86] PASSED                                   [ 53%]
+tests/test_demo.py::test_ok[87] PASSED                                   [ 54%]
+tests/test_demo.py::test_ok[88] PASSED                                   [ 54%]
+tests/test_demo.py::test_ok[89] PASSED                                   [ 55%]
+tests/test_demo.py::test_ok[90] PASSED                                   [ 56%]
+tests/test_demo.py::test_ok[91] PASSED                                   [ 56%]
+tests/test_demo.py::test_ok[92] PASSED                                   [ 57%]
+tests/test_demo.py::test_ok[93] PASSED                                   [ 58%]
+tests/test_demo.py::test_ok[94] PASSED                                   [ 58%]
+tests/test_demo.py::test_ok[95] PASSED                                   [ 59%]
+tests/test_demo.py::test_ok[96] PASSED                                   [ 59%]
+tests/test_demo.py::test_ok[97] PASSED                                   [ 60%]
+tests/test_demo.py::test_ok[98] PASSED                                   [ 61%]
+tests/test_demo.py::test_ok[99] PASSED                                   [ 61%]
+tests/test_demo.py::test_ok[100] PASSED                                  [ 62%]
+tests/test_demo.py::test_ok[101] PASSED                                  [ 62%]
+tests/test_demo.py::test_ok[102] PASSED                                  [ 63%]
+tests/test_demo.py::test_ok[103] PASSED                                  [ 64%]
+tests/test_demo.py::test_ok[104] PASSED                                  [ 64%]
+tests/test_demo.py::test_ok[105] PASSED                                  [ 65%]
+tests/test_demo.py::test_ok[106] PASSED                                  [ 66%]
+tests/test_demo.py::test_ok[107] PASSED                                  [ 66%]
+tests/test_demo.py::test_ok[108] PASSED                                  [ 67%]
+tests/test_demo.py::test_ok[109] PASSED                                  [ 67%]
+tests/test_demo.py::test_ok[110] PASSED                                  [ 68%]
+tests/test_demo.py::test_ok[111] PASSED                                  [ 69%]
+tests/test_demo.py::test_ok[112] PASSED                                  [ 69%]
+tests/test_demo.py::test_ok[113] PASSED                                  [ 70%]
+tests/test_demo.py::test_ok[114] PASSED                                  [ 70%]
+tests/test_demo.py::test_ok[115] PASSED                                  [ 71%]
+tests/test_demo.py::test_ok[116] PASSED                                  [ 72%]
+tests/test_demo.py::test_ok[117] PASSED                                  [ 72%]
+tests/test_demo.py::test_ok[118] PASSED                                  [ 73%]
+tests/test_demo.py::test_ok[119] PASSED                                  [ 74%]
+tests/test_demo.py::test_ok_named[0] PASSED                              [ 74%]
+tests/test_demo.py::test_ok_named[1] PASSED                              [ 75%]
+tests/test_demo.py::test_ok_named[2] PASSED                              [ 75%]
+tests/test_demo.py::test_ok_named[3] PASSED                              [ 76%]
+tests/test_demo.py::test_ok_named[4] PASSED                              [ 77%]
+tests/test_demo.py::test_ok_named[5] PASSED                              [ 77%]
+tests/test_demo.py::test_ok_named[6] PASSED                              [ 78%]
+tests/test_demo.py::test_ok_named[7] PASSED                              [ 79%]
+tests/test_demo.py::test_ok_named[8] PASSED                              [ 79%]
+tests/test_demo.py::test_ok_named[9] PASSED                              [ 80%]
+tests/test_demo.py::test_ok_named[10] PASSED                             [ 80%]
+tests/test_demo.py::test_ok_named[11] PASSED                             [ 81%]
+tests/test_demo.py::test_ok_named[12] PASSED                             [ 82%]
+tests/test_demo.py::test_ok_named[13] PASSED                             [ 82%]
+tests/test_demo.py::test_ok_named[14] PASSED                             [ 83%]
+tests/test_demo.py::test_ok_named[15] PASSED                             [ 83%]
+tests/test_demo.py::test_ok_named[16] PASSED                             [ 84%]
+tests/test_demo.py::test_ok_named[17] PASSED                             [ 85%]
+tests/test_demo.py::test_ok_named[18] PASSED                             [ 85%]
+tests/test_demo.py::test_ok_named[19] PASSED                             [ 86%]
+tests/test_demo.py::test_ok_named[20] PASSED                             [ 87%]
+tests/test_demo.py::test_ok_named[21] PASSED                             [ 87%]
+tests/test_demo.py::test_ok_named[22] PASSED                             [ 88%]
+tests/test_demo.py::test_ok_named[23] PASSED                             [ 88%]
+tests/test_demo.py::test_ok_named[24] PASSED                             [ 89%]
+tests/test_demo.py::test_ok_named[25] PASSED                             [ 90%]
+tests/test_demo.py::test_ok_named[26] PASSED                             [ 90%]
+tests/test_demo.py::test_ok_named[27] PASSED                             [ 91%]
+tests/test_demo.py::test_ok_named[28] PASSED                             [ 91%]
+tests/test_demo.py::test_ok_named[29] PASSED                             [ 92%]
+tests/test_demo.py::test_ok_named[30] PASSED                             [ 93%]
+tests/test_demo.py::test_ok_named[31] PASSED                             [ 93%]
+tests/test_demo.py::test_ok_named[32] PASSED                             [ 94%]
+tests/test_demo.py::test_ok_named[33] PASSED                             [ 95%]
+tests/test_demo.py::test_ok_named[34] PASSED                             [ 95%]
+tests/test_demo.py::test_ok_named[35] PASSED                             [ 96%]
+tests/test_demo.py::test_ok_named[36] PASSED                             [ 96%]
+tests/test_demo.py::test_ok_named[37] PASSED                             [ 97%]
+tests/test_demo.py::test_ok_named[38] PASSED                             [ 98%]
+tests/test_demo.py::test_ok_named[39] PASSED                             [ 98%]
+tests/test_demo.py::test_demo_fails FAILED                               [ 99%]
+tests/test_demo.py::test_another_fails FAILED                            [100%]
+
+================================== FAILURES ===================================
+_______________________________ test_demo_fails _______________________________
+
+    def test_demo_fails():
+        got = 24
+        want = 29
+>       assert got == want
+E       assert 24 == 29
+
+tests\test_demo.py:14: AssertionError
+_____________________________ test_another_fails ______________________________
+
+    def test_another_fails():
+>       assert {"a": 1} == {"a": 2}
+E       AssertionError: assert {'a': 1} == {'a': 2}
+E         Differing items:
+E         {'a': 1} != {'a': 2}
+E         Full diff:
+E         - {'a': 2}
+E         ?       ^
+E         + {'a': 1}
+E         ?       ^
+
+tests\test_demo.py:17: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_demo.py::test_demo_fails - assert 24 == 29
+FAILED tests/test_demo.py::test_another_fails - AssertionError: assert {'a': 1} == {'a': 2}
+  Differing items:
+  {'a': 1} != {'a': 2}
+  Full diff:
+  - {'a': 2}
+  ?       ^
+  + {'a': 1}
+  ?       ^
+======================== 2 failed, 160 passed in 0.13s ========================

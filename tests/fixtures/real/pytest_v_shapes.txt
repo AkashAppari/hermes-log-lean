@@ -1,0 +1,141 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\proj
+plugins: anyio-4.16.0
+collecting ... collected 83 items
+
+shapes/test_shapes.py::test_ok[0] PASSED                                 [  1%]
+shapes/test_shapes.py::test_ok[1] PASSED                                 [  2%]
+shapes/test_shapes.py::test_ok[2] PASSED                                 [  3%]
+shapes/test_shapes.py::test_ok[3] PASSED                                 [  4%]
+shapes/test_shapes.py::test_ok[4] PASSED                                 [  6%]
+shapes/test_shapes.py::test_ok[5] PASSED                                 [  7%]
+shapes/test_shapes.py::test_ok[6] PASSED                                 [  8%]
+shapes/test_shapes.py::test_ok[7] PASSED                                 [  9%]
+shapes/test_shapes.py::test_ok[8] PASSED                                 [ 10%]
+shapes/test_shapes.py::test_ok[9] PASSED                                 [ 12%]
+shapes/test_shapes.py::test_ok[10] PASSED                                [ 13%]
+shapes/test_shapes.py::test_ok[11] PASSED                                [ 14%]
+shapes/test_shapes.py::test_ok[12] PASSED                                [ 15%]
+shapes/test_shapes.py::test_ok[13] PASSED                                [ 16%]
+shapes/test_shapes.py::test_ok[14] PASSED                                [ 18%]
+shapes/test_shapes.py::test_ok[15] PASSED                                [ 19%]
+shapes/test_shapes.py::test_ok[16] PASSED                                [ 20%]
+shapes/test_shapes.py::test_ok[17] PASSED                                [ 21%]
+shapes/test_shapes.py::test_ok[18] PASSED                                [ 22%]
+shapes/test_shapes.py::test_ok[19] PASSED                                [ 24%]
+shapes/test_shapes.py::test_ok[20] PASSED                                [ 25%]
+shapes/test_shapes.py::test_ok[21] PASSED                                [ 26%]
+shapes/test_shapes.py::test_ok[22] PASSED                                [ 27%]
+shapes/test_shapes.py::test_ok[23] PASSED                                [ 28%]
+shapes/test_shapes.py::test_ok[24] PASSED                                [ 30%]
+shapes/test_shapes.py::test_ok[25] PASSED                                [ 31%]
+shapes/test_shapes.py::test_ok[26] PASSED                                [ 32%]
+shapes/test_shapes.py::test_ok[27] PASSED                                [ 33%]
+shapes/test_shapes.py::test_ok[28] PASSED                                [ 34%]
+shapes/test_shapes.py::test_ok[29] PASSED                                [ 36%]
+shapes/test_shapes.py::test_ok[30] PASSED                                [ 37%]
+shapes/test_shapes.py::test_ok[31] PASSED                                [ 38%]
+shapes/test_shapes.py::test_ok[32] PASSED                                [ 39%]
+shapes/test_shapes.py::test_ok[33] PASSED                                [ 40%]
+shapes/test_shapes.py::test_ok[34] PASSED                                [ 42%]
+shapes/test_shapes.py::test_ok[35] PASSED                                [ 43%]
+shapes/test_shapes.py::test_ok[36] PASSED                                [ 44%]
+shapes/test_shapes.py::test_ok[37] PASSED                                [ 45%]
+shapes/test_shapes.py::test_ok[38] PASSED                                [ 46%]
+shapes/test_shapes.py::test_ok[39] PASSED                                [ 48%]
+shapes/test_shapes.py::test_ok[40] PASSED                                [ 49%]
+shapes/test_shapes.py::test_ok[41] PASSED                                [ 50%]
+shapes/test_shapes.py::test_ok[42] PASSED                                [ 51%]
+shapes/test_shapes.py::test_ok[43] PASSED                                [ 53%]
+shapes/test_shapes.py::test_ok[44] PASSED                                [ 54%]
+shapes/test_shapes.py::test_ok[45] PASSED                                [ 55%]
+shapes/test_shapes.py::test_ok[46] PASSED                                [ 56%]
+shapes/test_shapes.py::test_ok[47] PASSED                                [ 57%]
+shapes/test_shapes.py::test_ok[48] PASSED                                [ 59%]
+shapes/test_shapes.py::test_ok[49] PASSED                                [ 60%]
+shapes/test_shapes.py::test_ok[50] PASSED                                [ 61%]
+shapes/test_shapes.py::test_ok[51] PASSED                                [ 62%]
+shapes/test_shapes.py::test_ok[52] PASSED                                [ 63%]
+shapes/test_shapes.py::test_ok[53] PASSED                                [ 65%]
+shapes/test_shapes.py::test_ok[54] PASSED                                [ 66%]
+shapes/test_shapes.py::test_ok[55] PASSED                                [ 67%]
+shapes/test_shapes.py::test_ok[56] PASSED                                [ 68%]
+shapes/test_shapes.py::test_ok[57] PASSED                                [ 69%]
+shapes/test_shapes.py::test_ok[58] PASSED                                [ 71%]
+shapes/test_shapes.py::test_ok[59] PASSED                                [ 72%]
+shapes/test_shapes.py::test_ok[60] PASSED                                [ 73%]
+shapes/test_shapes.py::test_ok[61] PASSED                                [ 74%]
+shapes/test_shapes.py::test_ok[62] PASSED                                [ 75%]
+shapes/test_shapes.py::test_ok[63] PASSED                                [ 77%]
+shapes/test_shapes.py::test_ok[64] PASSED                                [ 78%]
+shapes/test_shapes.py::test_ok[65] PASSED                                [ 79%]
+shapes/test_shapes.py::test_ok[66] PASSED                                [ 80%]
+shapes/test_shapes.py::test_ok[67] PASSED                                [ 81%]
+shapes/test_shapes.py::test_ok[68] PASSED                                [ 83%]
+shapes/test_shapes.py::test_ok[69] PASSED                                [ 84%]
+shapes/test_shapes.py::test_ok[70] PASSED                                [ 85%]
+shapes/test_shapes.py::test_ok[71] PASSED                                [ 86%]
+shapes/test_shapes.py::test_ok[72] PASSED                                [ 87%]
+shapes/test_shapes.py::test_ok[73] PASSED                                [ 89%]
+shapes/test_shapes.py::test_ok[74] PASSED                                [ 90%]
+shapes/test_shapes.py::test_ok[75] PASSED                                [ 91%]
+shapes/test_shapes.py::test_ok[76] PASSED                                [ 92%]
+shapes/test_shapes.py::test_ok[77] PASSED                                [ 93%]
+shapes/test_shapes.py::test_ok[78] PASSED                                [ 95%]
+shapes/test_shapes.py::test_ok[79] PASSED                                [ 96%]
+shapes/test_shapes.py::test_chained FAILED                               [ 97%]
+shapes/test_shapes.py::test_note FAILED                                  [ 98%]
+shapes/test_shapes.py::test_printed_banner FAILED                        [100%]
+
+================================== FAILURES ===================================
+________________________________ test_chained _________________________________
+
+    def test_chained():
+        try:
+>           {}["k"]
+E           KeyError: 'k'
+
+shapes\test_shapes.py:9: KeyError
+
+During handling of the above exception, another exception occurred:
+
+    def test_chained():
+        try:
+            {}["k"]
+        except KeyError:
+>           raise ValueError("boom")
+E           ValueError: boom
+
+shapes\test_shapes.py:11: ValueError
+__________________________________ test_note __________________________________
+
+    def test_note():
+        error = ValueError("first line\nsecond line")
+        error.add_note("a note")
+>       raise error
+E       ValueError: first line
+E       second line
+E       a note
+
+shapes\test_shapes.py:16: ValueError
+_____________________________ test_printed_banner _____________________________
+
+    def test_printed_banner():
+        print("======== step 2 ========")
+        print("lock held by pid 991")
+>       assert 0
+E       assert 0
+
+shapes\test_shapes.py:21: AssertionError
+---------------------------- Captured stdout call -----------------------------
+======== step 2 ========
+lock held by pid 991
+=========================== short test summary info ===========================
+FAILED shapes/test_shapes.py::test_chained - ValueError: boom
+FAILED shapes/test_shapes.py::test_note - ValueError: first line
+second line
+a note
+FAILED shapes/test_shapes.py::test_printed_banner - assert 0
+======================== 3 failed, 80 passed in 0.09s =========================

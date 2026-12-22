@@ -5,8 +5,11 @@ from typing import Any
 from .lean import lean
 
 
-def _transform_terminal_output(output: object = None, **kwargs: object) -> str | None:
-    if not isinstance(output, str):
+def _transform_terminal_output(
+    output: object = None, returncode: object = None, **kwargs: object
+) -> str | None:
+    # Leave successful commands alone. An unknown returncode is not a success.
+    if not isinstance(output, str) or returncode == 0:
         return None
     return lean(output)
 

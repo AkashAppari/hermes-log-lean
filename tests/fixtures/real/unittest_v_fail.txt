@@ -1,15 +1,64 @@
 test_bad (__main__.T.test_bad) ... FAIL
+test_dict (__main__.T.test_dict) ... FAIL
+test_list (__main__.T.test_list) ... FAIL
 test_ok (__main__.T.test_ok) ... ok
+test_string (__main__.T.test_string) ... FAIL
 
 ======================================================================
 FAIL: test_bad (__main__.T.test_bad)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\Users\moxap\AppData\Local\Temp\tmpg50nuupk\uni_test.py", line 8, in test_bad
-    self.assertEqual(3 * 3, 10, "math is broken")
+  File "C:\proj\uni_test.py", line 8, in test_bad
+    self.assertEqual(3 * 3, 10, msg="math is broken")
 AssertionError: 9 != 10 : math is broken
 
+======================================================================
+FAIL: test_dict (__main__.T.test_dict)
 ----------------------------------------------------------------------
-Ran 2 tests in 0.001s
+Traceback (most recent call last):
+  File "C:\proj\uni_test.py", line 12, in test_dict
+    self.assertEqual({"count": 20}, {"count": 21})
+AssertionError: {'count': 20} != {'count': 21}
+- {'count': 20}
+?            ^
 
-FAILED (failures=1)
++ {'count': 21}
+?            ^
+
+
+======================================================================
+FAIL: test_list (__main__.T.test_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\proj\uni_test.py", line 10, in test_list
+    self.assertEqual([1, 20, 3], [1, 21, 3])
+AssertionError: Lists differ: [1, 20, 3] != [1, 21, 3]
+
+First differing element 1:
+20
+21
+
+- [1, 20, 3]
+?      ^
+
++ [1, 21, 3]
+?      ^
+
+
+======================================================================
+FAIL: test_string (__main__.T.test_string)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\proj\uni_test.py", line 14, in test_string
+    self.assertEqual('''  first
+AssertionError: '  first\n    left\n  last\n' != '  first\n    right\n  last\n'
+    first
+-     left
++     right
+    last
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=4)
